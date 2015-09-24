@@ -306,6 +306,3 @@ Haskell's memory manager "think" that the values may still be used.
 
 To be completed.
 
-<video>
-<source src="http://download.wavetlan.com/SVV/Media/HTTP/H264/Talkinghead_Media/H264_test1_Talkinghead_mp4_480x360.mp4" type="video/mp4" />
-</video>
