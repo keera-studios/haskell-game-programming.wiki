@@ -93,12 +93,12 @@ video:
 
 <p align="center">
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=ekl9zR-T_6U"
-target="_blank"><img src="https://j.gifs.com/vboadW.gif"
+target="_blank"><img src="http://img.youtube.com/vi/ekl9zR-T_6U/0.jpg"
 alt="Double buffering, Triple buffering, and no vsync" width="240" height="180"
 border="10" /></a>
 </p>
 
-<!-- "http://img.youtube.com/vi/ekl9zR-T_6U/0.jpg" -->
+<!-- "https://j.gifs.com/vboadW.gif" -->
 ---
 
 ### Exercises
