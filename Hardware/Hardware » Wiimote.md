@@ -149,7 +149,9 @@ to "Down" whenever the button is depressed.
 
 * Unlike in SDL, wiimotes do not report input events. They need to be polled
   regularly. That means that, unless polled frequently enough, one might miss
-  intermediate states (very fast clicks).
+  intermediate states (very fast clicks). In the previous example, if you
+  click the button A very quickly, you may see that some button presses are
+  missed.
 
 ## Homework
 
