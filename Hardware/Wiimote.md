@@ -84,6 +84,94 @@ main = do
 > Initializing WiiMote. Please press 1+2 to connect.
 > ```
 
+If you run the program above, you should see the message. There is a standard
+delay of a few seconds, during which you should press the buttons 1 and 2 on the
+wiimote simultaneously and it will enter discovery mode and connect to your
+computer. If successful, you should receive a handle to your wiimote in the form
+of a `CWiidWiimote` value.
+
+## Connect, poll buttons
+
+Wiimotes run on batteries. The more data that is polled from the wiimote, the
+faster the batteries will be drained. To make them last longer, wiimotes
+require that you enable and disable different input subdevices before you can
+use them.  To do that, use the function `cwiidSetRptMode` with a numeric argument,
+which is the sum of all the modes that are enabled. Head over to the [cwiid
+documentation](https://github.com/abstrakraft/cwiid/blob/master/libcwiid/cwiid.h#L34)
+for a detailed list of the modes available and their numeric codes.
+
+Our next program is going to enable Buttons, IR and Accelerometers on a
+wiimote, and poll and report the state of the button A every 100 milliseconds.
+
+``` haskell
+import System.CWiid
+
+main :: IO ()
+main = do
+  putStrLn "Initializing WiiMote. Please press 1+2 to connect."
+  wm <- cwiidOpen
+  case wm of
+    Nothing      -> putStrLn "Could not connect"
+    Just wiimote -> do 
+      putStrLn "Connected"
+
+      -- NEW
+
+      -- Enable different sensors
+      cwiidSetRptMode wiimote 15
+
+      -- "game" loop
+      forever $ do
+
+        -- Input: Poll new state
+        allButtons <- cwiidGetBtnState wmdev
+        let btnAPushed = cwiidIsBtnPushed allButtons cwiidBtnA
+
+        -- Rendering: Report
+        let msg = if btnAPushed then "Down" else "Up"
+        putStrLn msg
+
+        -- Introduce a small delay
+        threadDelay 100000
+```
+
+Try this example. You should see a continuous report stream that changes
+to "Down" whenever the button is depressed.
+
+### Summary
+
+* Wiimotes contain multiple inputs, including discrete ones (on/off) ones and
+  more continuous-like inputs (accelerometers, IR camera).
+
+* To interact with a wiimote, one needs to connect to it, set the input reception
+  mode, and then poll the state.
+
+* Unlike in SDL, wiimotes do not report input events. They need to be polled
+  regularly. That means that, unless polled frequently enough, one might miss
+  intermediate states (very fast clicks).
+
+## Homework
+
+* Head over to the [haddock documentation for
+  hcwiid](https://hackage.haskell.org/package/hcwiid-0.0.5/docs/System-CWiid.html)
+  and review other buttons available. Modify the program above to get the state of
+  other buttons.
+
+* If you did the SDL input lesson, modify the program REFNEEDED to use the
+  wiimote instead of a keyboard. (Note: theoretically, you could create an
+  intermediate layer that turns wiimote state changes into [SDL user
+  events](http://hackage.haskell.org/package/SDL-0.6.5.1/docs/Graphics-UI-SDL-Events.html)
+  and keep a uniform game interface. If you end up doing something so
+  sophisticated, please send us a link. However, the purpose of this exercise is
+  just to modify the program to use a Wiimote as the input device, in the
+  simplest way possible.)
+
+# Accelerometers
+
+# Infrared
+
+## Shooting at the screen
+
 # Installation
 
 To write Haskell programs with Wiimote support, you need a linux computer,
