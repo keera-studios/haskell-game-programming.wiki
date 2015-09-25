@@ -56,7 +56,7 @@ Haskell application that uses a Wiimote to interact with it. In chapter
 
 # Baby steps
 
-Opening the wii the first time could not be simpler.
+Connecting to the wiimote the first time could not be simpler.
 
 ``` haskell
 import System.CWiid
