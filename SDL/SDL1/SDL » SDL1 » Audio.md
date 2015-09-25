@@ -36,6 +36,7 @@ Haskell manages memory.  To understand it fully, let's review the following
 program, which loads and plays a WAVE file:
 
 ``` haskell
+import           Graphics.UI.SDL                as SDL
 import qualified Graphics.UI.SDL.Mixer.General  as SDL.Mixer
 import qualified Graphics.UI.SDL.Mixer.Channels as SDL.Mixer.Channels
 import qualified Graphics.UI.SDL.Mixer.Types    as SDL.Mixer.Types
@@ -43,6 +44,7 @@ import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
 main : IO ()
 main = do
+  SDL.Init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
   SDL.Mixer.Channels.allocateChannels 16
   wave <- SDL.Mixer.Samples.loadWAV "file.wav"
@@ -65,6 +67,7 @@ import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
 main : IO ()
 main = do
+  SDL.init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
   SDL.Mixer.Channels.allocateChannels 16
   wave <- SDL.Mixer.Samples.loadWAV "file.wav"
@@ -85,6 +88,7 @@ import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
 main : IO ()
 main = do
+  SDL.init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
   SDL.Mixer.Channels.allocateChannels 16
   wave <- SDL.Mixer.Samples.loadWAV "file.wav"
@@ -144,6 +148,7 @@ import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
 main : IO ()
 main = do
+  SDL.init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
   SDL.Mixer.Channels.allocateChannels 16
   wave <- SDL.Mixer.Samples.loadWAV "file.wav"
@@ -173,6 +178,7 @@ import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
 main : IO ()
 main = do
+  SDL.init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
   SDL.Mixer.Channels.allocateChannels 16
 
@@ -304,5 +310,73 @@ Haskell's memory manager "think" that the values may still be used.
 
 # Background music
 
-To be completed.
+Background music is just as simple to use as the chunk/channel sound-fx API. The music
+module lets you:
 
+* Load a music file.
+* Start playing it, stop playing it.
+* Change the volume, create fade-in and fade-out effects.
+* Move backwards and forwards in the position within the music.
+
+That's it!
+
+Following the structure of the previous lesson, let's look at an example:
+
+``` haskell
+import           Control.Concurrent
+import           Graphics.UI.SDL                as SDL
+import qualified Graphics.UI.SDL.Mixer.General  as SDL.Mixer
+import qualified Graphics.UI.SDL.Mixer.Channels as SDL.Mixer.Channels
+import qualified Graphics.UI.SDL.Mixer.Music    as SDL.Mixer.Music
+import qualified Graphics.UI.SDL.Mixer.Types    as SDL.Mixer.Types
+import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
+
+main : IO ()
+main = do
+  SDL.init [InitAudio]
+  SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
+  SDL.Mixer.Channels.allocateChannels 16
+  music <- SDL.Mixer.Music as loadMUS "file.mp3"
+  SDL.Mixer.Music.setMusicVolume 100 -- Maximum volume (be careful!)
+  playMusic music (-1)               -- Play repeatedly
+  threadDelay 10000000
+  touchForeignPtr music
+```
+
+This example starts playing the music file. Once again, we "touch" the
+music pointer after the delay to ensure that it is not freed too soon.
+
+The main difference between music and sound fx is that in this case,
+there is *one* channel for background music, and playing a different
+sound will stop the current one.
+
+## Homework
+
+* Explore the [API](https://hackage.haskell.org/package/SDL-mixer-0.6.0/docs/src/Graphics-UI-SDL-Mixer-Music.html).
+  There are functions to:
+  * Load and unload music: `loadMUS`, `tryLoadMUS`, `freeMusic`.
+  * Start playing music: `playMusic`, `tryPlayMusic`.
+  * Create fade effects: `fadeInMusic`, `fadeOutMusic`.
+  * Affect the volume: `getMusicVolume`, `setMusicVolume`, `modifyMusicVolume`.
+  * Pause and resume playing: `pauseMusic`, `resumeMusic`.
+  * Move around in the music stream: `rewindMusic`, `setMusicPosition`, `trySetMusicPosition`.
+  * Check the status of the background music channel: `playingMusic`, `pausedMusic`, `fadingMusic`.
+
+* Modify the sound player you implemented in the previous section to use music
+  instead of WAVE files.
+
+* `playMusic` receives the number of times a song must be played as argument (-1 means indefinitely).
+   Modify the code to check this fact.
+
+* How would you implement a music player that plays several files, one after the other?
+
+* Remove the thread delay and the touching of the foreign pointer. Check that the file
+  stops playing, and that keeping the pointer is really necessary.
+
+## Contribute
+
+* Once again, this API lacks documentation. If you can, I suggest you:
+  * Resort the definitions in `Graphics.UI.SDL.Mixer.Music`, so that they are grouped
+    by their function.
+  * Add haddock documentation. Document each field of each function. Warn about potentially
+    nasty effects.
