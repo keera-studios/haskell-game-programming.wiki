@@ -41,7 +41,7 @@ In this section we will learn how to:
 * Process the information to obtain more sophisticated and useful data.
 
 At the end of this chapter you should be able to use a Wiimote to control the
-games and examples provided in others lessons (eg. [SDL1]), and to create a
+games and examples provided in others lessons (eg. [[SDL1]]), and to create a
 Haskell application that uses a Wiimote to interact with it. In chapter
 [[Examples]] we will see how to create a small game and enable wiimote support.
 
