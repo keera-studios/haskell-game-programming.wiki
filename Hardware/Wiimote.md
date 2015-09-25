@@ -17,8 +17,8 @@ button) and more precise accelerometers.
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/Hardware/nunchaku.jpg">
 </p>
 
-:star: Cool stuff!
-
+> :star: *Wiimotes are cool*
+>
 > People have been doing all kinds of hacks with wiimotes, including [low-cost
 > whiteboards, touch screens, head-tracking and 3D
 > screens](https://www.youtube.com/watch?v=QgKCrGvShZs), slide presenters,
