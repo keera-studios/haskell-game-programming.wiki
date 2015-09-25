@@ -7,7 +7,7 @@ C or C++).
 * [SDL 1.2](SDL » SDL1)
 * [[SDL2]]
 * [[OpenGL]]
-* [[Input hardware: wiimotes]]
+* [Input hardware: wiimotes](Hardware » Wiimote)
 * [[Input hardware: kinect]]
 
 # Game Programming concepts
