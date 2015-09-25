@@ -8,7 +8,7 @@ They communicate with the Wii console (or with your computer)
 using Bluetooth.
 
 On Linux, the library CWiid provides comprehensive support for
-many Wii devices<sup>1</sup>
+many Wii devices[<sup>**1**</sup>](#Footnotes).
 
 Hcwiid is a library that provides bindings for CWiid. While the capabilities of
 [Hcwiid](https://github.com/ivanperez-keera/hcwiid) are behind those of CWiid
