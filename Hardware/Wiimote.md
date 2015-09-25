@@ -6,7 +6,7 @@ Wii remotes, also known as WiiMotes, are Nintendo's Wii console remote controlle
 
 Wiimotes are wireless devices that communicate over bluetooth.
 They feature multiple push buttons, accelerometers, and an infrared
-camera.  Wiimotes can be used in combinator with the wii bar (a bar with 4 IR
+camera.  Wiimotes can be used in combination with the wii bar (a bar with 4 IR
 leds that sits on top of your TV) to provide a unique point of reference.  This
 lets your game know which part of the screen the wiimote it pointing towards, and
 can be used to **turn the wiimote into a gun and play first-person shooting
