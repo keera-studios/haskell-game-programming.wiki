@@ -1,4 +1,4 @@
-WiiMotes are Nintendo's Wii console remote controllers.
+Wii remotes, also known as WiiMotes, are Nintendo's Wii console remote controllers.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/Hardware/wiimote.png">
@@ -7,11 +7,25 @@ WiiMotes are Nintendo's Wii console remote controllers.
 They communicate with the Wii console (or with your computer)
 using Bluetooth.
 
-On Linux, the library CWiid provides comprehensive support for
-many Wii devices[<sup>**1**</sup>](#footnotes).
+Wii devices contain multime (on/off) buttons, accelerometers, and an infrared
+camera.  Wiimotes can be used in combinator with the wii bar (a bar with 4 IR
+leds that sits on top of your TV) to provide a unique point of reference. This
+lets your game know which part of the screen the wiimote it pointing towards.
+Wiimotes have an extension port that can be used to connect additional devices;
+like nunchakus (a small extension with a joystick-like controller and a fire
+button) and more precise accelerometers. People have been doing all kinds of
+hacks with wiimotes, including low-cost whiteboards, touch screens,
+head-tracking and 3D screens, slide presenters, connecting them to
+Android/iPhones, etc.
 
-Hcwiid is a library that provides bindings for CWiid. While the capabilities of
-[Hcwiid](https://github.com/ivanperez-keera/hcwiid) are behind those of CWiid
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/Hardware/nunchaku.jpg">
+</p>
+
+On Linux, the library CWiid provides comprehensive support for many Wii
+devices[<sup>**1**</sup>](#footnotes).
+[Hcwiid](https://github.com/ivanperez-keera/hcwiid) is a library that provides
+bindings for CWiid. While the capabilities of Hcwiid are behind those of CWiid
 or its newer fork, the API provided is enought to use Wiimotes, access button,
 infrared and accelerometer information.
 
@@ -64,3 +78,12 @@ by the Linux Laptop Orchestra (L2Ork) project (http://l2ork.music.vt.edu) and
 has since been upgraded to provide comprehensive support for all Nintendo brand
 Wii controllers, including Wiimote, Nunchuk, MotionPlus, Classic, Wii Fit
 board, and the newer version of the Wiimote with MotionPlus Inside."*
+
+# Credits
+
+* Wiimote image was taken from [this Wikipedia
+  page](https://en.wikipedia.org/wiki/Wii_Remote#/media/File:Wii_Remote_Image.jpg).
+
+* The nunchaku image was taken from wikipedia, and that one was taken from Flickr.
+The original image's author Marcin Chady. Distributed under [CC BY
+2.0](http://creativecommons.org/licenses/by/2.0) licence.
