@@ -11,7 +11,7 @@ leds that sits on top of your TV) to provide a unique point of reference.  This
 lets your game know which part of the screen the wiimote it pointing towards, and
 can be used to **turn the wiimote into a gun and play first-person shooting
 games**. Wiimotes have an extension port that can be used to connect additional
-devices; like nunchakus (a small extension with a joystick-like controller and
+devices, like nunchakus (a small extension with a joystick-like controller and
 a fire button; see image below) and more precise accelerometers. 
 
 <p align="center">
