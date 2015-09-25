@@ -4,23 +4,27 @@ Wii remotes, also known as WiiMotes, are Nintendo's Wii console remote controlle
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/Hardware/wiimote.png">
 </p>
 
-They communicate with the Wii console (or with your computer)
-using Bluetooth.
-
-Wii devices contain multime (on/off) buttons, accelerometers, and an infrared
+Wiimotes are wireless devices that communicate over bluetooth.
+They feature multiple push buttons, accelerometers, and an infrared
 camera.  Wiimotes can be used in combinator with the wii bar (a bar with 4 IR
 leds that sits on top of your TV) to provide a unique point of reference. This
 lets your game know which part of the screen the wiimote it pointing towards.
 Wiimotes have an extension port that can be used to connect additional devices;
 like nunchakus (a small extension with a joystick-like controller and a fire
-button) and more precise accelerometers. People have been doing all kinds of
-hacks with wiimotes, including low-cost whiteboards, touch screens,
-head-tracking and 3D screens, slide presenters, connecting them to
-Android/iPhones, etc.
+button) and more precise accelerometers. 
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/Hardware/nunchaku.jpg">
 </p>
+
+:star: Cool stuff!
+
+> People have been doing all kinds of hacks with wiimotes, including [low-cost
+> whiteboards, touch screens, head-tracking and 3D
+> screens](https://www.youtube.com/watch?v=QgKCrGvShZs), slide presenters,
+> connecting them to Android/iPhones, and [extremely amazing
+> games](https://www.youtube.com/watch?v=Bhte58Fqw0A). Head over to youtube (in
+> a new tab) for a few ideas for your next wiimote project.
 
 On Linux, the library CWiid provides comprehensive support for many Wii
 devices[<sup>**1**</sup>](#footnotes).
