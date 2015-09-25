@@ -95,8 +95,8 @@ of a `CWiidWiimote` value.
 Wiimotes run on batteries. The more data that is polled from the wiimote, the
 faster the batteries will be drained. To make them last longer, wiimotes
 require that you enable and disable different input subdevices before you can
-use them.  To do that, use the function `cwiidSetRptMode` with a numeric argument,
-which is the sum of all the modes that are enabled. Head over to the [cwiid
+use them. You do that with the function `cwiidSetRptMode` with a numeric argument:
+the sum of the independent modes that are enabled. Head over to the [cwiid
 documentation](https://github.com/abstrakraft/cwiid/blob/master/libcwiid/cwiid.h#L34)
 for a detailed list of the modes available and their numeric codes.
 
@@ -117,7 +117,8 @@ main = do
 
       -- NEW
 
-      -- Enable different sensors
+      -- Enable different sensors (15 = 1 + 2 + 4 + 8):
+      -- 1 for status, 2 for buttons, 4 for accelerometers, and 8 for IR.
       cwiidSetRptMode wiimote 15
 
       -- "game" loop
