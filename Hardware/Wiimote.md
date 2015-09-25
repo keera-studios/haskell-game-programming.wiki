@@ -29,10 +29,10 @@ a fire button; see image below) and more precise accelerometers.
 
 On Linux, the library CWiid provides comprehensive support for many Wii
 devices[<sup>**1**</sup>](#footnotes).
-[Hcwiid](https://github.com/ivanperez-keera/hcwiid) is a library that provides
-bindings for CWiid. While the capabilities of Hcwiid are behind those of CWiid
-or its newer fork, the API provided is enought to use Wiimotes, access button,
-infrared and accelerometer information.
+[Hcwiid](https://github.com/ivanperez-keera/hcwiid) is a Haskell library that
+provides bindings for CWiid. While the capabilities of Hcwiid are behind those
+of CWiid or its newer fork, the API provided is enought to use Wiimotes, access
+button, infrared and accelerometer information.
 
 In this section we will learn how to:
 * Create a Haskell program that connects to a Wiimote.
