@@ -142,7 +142,7 @@ to "Down" whenever the button is depressed.
 ### Summary
 
 * Wiimotes contain multiple inputs, including discrete ones (on/off) ones and
-  more continuous-like inputs (accelerometers, IR camera).
+  more analog-like ones (accelerometers, IR camera).
 
 * To interact with a wiimote, one needs to connect to it, set the input reception
   mode, and then poll the state.
