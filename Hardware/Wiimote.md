@@ -54,6 +54,36 @@ Haskell application that uses a Wiimote to interact with it. In chapter
 > how to use the C preprocessor and cabal flags to implement conditional wii
 > support for different OSs.
 
+# Baby steps
+
+Opening the wii the first time could not be simpler.
+
+``` haskell
+import System.CWiid
+
+main :: IO ()
+main = do
+  putStrLn "Initializing WiiMote. Please press 1+2 to connect."
+  wm <- cwiidOpen
+  case wm of
+    Just _aWiimote -> putStrLn "Connected"
+    Nothing        -> putStrLn "Could not connect"
+```
+
+:key: **Compilation**
+
+> Haskell RTS uses a POSIX signal that is needed by cwiid to interact with the
+> wiimote. To make wiimotes work on linux, you need to disable the RTS clock
+> completely[<sup>**2**</sup>](#footnotes). Compile your program with the flag
+> `-rtsopts` and pass the runtime option `-V0` to your program during
+> execution, like so:
+>
+> ``` bash
+> $ cabal exec -- ghc Main.hs -rtsopts
+> $ ./Main +RTS -V0
+> Initializing WiiMote. Please press 1+2 to connect.
+> ```
+
 # Installation
 
 To write Haskell programs with Wiimote support, you need a linux computer,
@@ -83,6 +113,13 @@ by the Linux Laptop Orchestra (L2Ork) project (http://l2ork.music.vt.edu) and
 has since been upgraded to provide comprehensive support for all Nintendo brand
 Wii controllers, including Wiimote, Nunchuk, MotionPlus, Classic, Wii Fit
 board, and the newer version of the Wiimote with MotionPlus Inside."*
+
+2. From [GHG's documentation](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/runtime-control.html):
+*"RTS clock completely, and has the effect of disabling timers that depend on
+it: the context switch timer and the heap profiling timer. Context switches
+will still happen, but deterministically and at a rate much faster than normal.
+Disabling the interval timer is useful for debugging, because it eliminates a
+source of non-determinism at runtime."*
 
 # Credits
 
