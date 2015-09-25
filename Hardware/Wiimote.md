@@ -26,7 +26,7 @@ games and examples provided in others lessons (eg. [SDL1]), and to create a
 Haskell application that uses a Wiimote to interact with it. In chapter
 [[Examples]] we will see how to create a small game and enable wiimote support.
 
-**Portability**
+:exclamation: **Portability**
 
 > Currently cwiid is only available for Linux. If your game uses wii, consider
 > allowing an alternative input method (if possible), and disabling all
