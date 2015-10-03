@@ -104,6 +104,8 @@ Our next program is going to enable Buttons, IR and Accelerometers on a
 wiimote, and poll and report the state of the button A every 100 milliseconds.
 
 ``` haskell
+import Control.Concurrent
+import Control.Monad
 import System.CWiid
 
 main :: IO ()
@@ -125,7 +127,7 @@ main = do
       forever $ do
 
         -- Input: Poll new state
-        allButtons <- cwiidGetBtnState wmdev
+        allButtons <- cwiidGetBtnState wiimote
         let btnAPushed = cwiidIsBtnPushed allButtons cwiidBtnA
 
         -- Rendering: Report
