@@ -18,6 +18,8 @@ and simulate physics.
 
 # Game Programming concepts
 
+Main article: [[Game Programming Concepts]]
+
 * The big picture
 * Game Loop
 * Assets
