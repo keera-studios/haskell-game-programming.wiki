@@ -26,9 +26,9 @@ recovering from errors loading assets, showing info about loading progress).
 * Menus (configuring preferences, jumping to specific parts of the game,
 resuming the game).
 * Preferences.
-* Animations.
-* Backgrounds and scrolling effects.
-* Z-axis (in 2.5, parallax or 3D).
+* PSEUDO-STARTED Animations.
+* STARTED Backgrounds and scrolling effects.
+* STARTED Z-axis (in 2.5, parallax or 3D).
 * Reconfigurable input devices.
 * Saving or interrupting the game.
 * Time transformations and alterations: pausing
@@ -430,6 +430,28 @@ TO BE COMPLETED
 # 3D
 
 TO BE COMPLETED. Readers will mainly be refered to books and other material.
+
+# Animations
+
+Animations can be extremely appealing for players. Animations can be achieved
+either continuous transformation, or, in the case of sprite-based graphics, by
+a mapping from continuous time to discrete time.
+
+## Sprite-based animations
+
+## Transitions
+
+### Handling input during transitions
+
+# Physics and collisions
+
+Like with most areas of game programming, you could devote tons of books only
+to simulating physics and collisions. Some games do not have a physics engine
+at all (board games), but even the simplest arcade games perform basic physics
+simulations in some way or another.
+
+PLACE FOR AN IMAGE
+
 
 # References
 
