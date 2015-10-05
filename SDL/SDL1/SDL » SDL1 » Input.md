@@ -58,8 +58,8 @@ updateController c = do
       -> updateController (c { gunFiring = False })
     SDL.MouseButtonDown _ _ SDL.ButtonLeft
       -> updateController (c { gunFiring = True  })
-    SDL.MouseMotion _ _ x y
-       -> updateController (c { gunPos = (x,y) })
+    SDL.MouseMotion x y _ _
+       -> updateController (c { gunPos = (fromIntegral x, fromIntegral y) })
 
     -- End of queue or any other event
     SDL.NoEvent -> return c
@@ -72,13 +72,16 @@ device.  We can now use this function to write a program that will draw a blue
 circle where the mouse is, and turn it red when the mouse is being depressed.
 
 ``` haskell
+import Graphics.UI.SDL            as SDL
+import Graphics.UI.SDL.Primitives as SDL
+
 main :: IO ()
 main = do
   SDL.init [InitVideo, InitInput]
   SDL.setVideoMode width height 32 [SWSurface]
   SDL.setCaption "Input test" ""
 
-  gameLoop emptyController
+  gameLoop defaultController
 
 width  = 480
 height = 320
@@ -89,7 +92,7 @@ gameLoop c = do
   c' <- updateController c
 
   -- Advance game state: Nothing to do here
-  
+
   -- Render
   render c'
 
@@ -106,10 +109,14 @@ render controller = do
   SDL.fillRect screen Nothing green
 
   -- 2) Gun
-  let (x,y) = gunPos c'
-      color = if gunFiring c' then Pixel 0xFF0000FF -- red  (alpha 255)
-                              else Pixel 0x0000FFFF -- blue (alpha 255)
-  SDL.filledCircle surface (fromIntegral x) (fromIntegral y) 30 color
+  let (x,y) = gunPos controller
+      color = if gunFiring controller
+                then Pixel 0xFF0000FF -- red  (alpha 255)
+                else Pixel 0x0000FFFF -- blue (alpha 255)
+  SDL.filledCircle screen (fromIntegral x) (fromIntegral y) 30 color
+
+  SDL.flip screen
+
 ```
 
 As you can see, our game loop calls `updateController`, but otherwise it is
