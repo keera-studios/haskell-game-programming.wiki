@@ -221,18 +221,18 @@ updateController c = do
   case ev of
     SDL.NoEvent -> return c
     -- Movement
-    SDL.KeyDown {SDL.Keysym SDLK_LEFT  _ _) -> updateController (c { gunLeft  = True  })
-    SDL.KeyUp   {SDL.Keysym SDLK_LEFT  _ _) -> updateController (c { gunLeft  = False })
-    SDL.KeyDown {SDL.Keysym SDLK_UP    _ _) -> updateController (c { gunUp    = True  })
-    SDL.KeyUp   {SDL.Keysym SDLK_UP    _ _) -> updateController (c { gunUp    = False })
-    SDL.KeyDown {SDL.Keysym SDLK_DOWN  _ _) -> updateController (c { gunDown  = True  })
-    SDL.KeyUp   {SDL.Keysym SDLK_DOWN  _ _) -> updateController (c { gunDown  = False })
-    SDL.KeyDown {SDL.Keysym SDLK_RIGHT _ _) -> updateController (c { gunRight = True  })
-    SDL.KeyUp   {SDL.Keysym SDLK_RIGHT _ _) -> updateController (c { gunRight = False })
+    SDL.KeyDown (SDL.Keysym SDLK_LEFT  _ _) -> updateController (c { gunLeft  = True  })
+    SDL.KeyUp   (SDL.Keysym SDLK_LEFT  _ _) -> updateController (c { gunLeft  = False })
+    SDL.KeyDown (SDL.Keysym SDLK_UP    _ _) -> updateController (c { gunUp    = True  })
+    SDL.KeyUp   (SDL.Keysym SDLK_UP    _ _) -> updateController (c { gunUp    = False })
+    SDL.KeyDown (SDL.Keysym SDLK_DOWN  _ _) -> updateController (c { gunDown  = True  })
+    SDL.KeyUp   (SDL.Keysym SDLK_DOWN  _ _) -> updateController (c { gunDown  = False })
+    SDL.KeyDown (SDL.Keysym SDLK_RIGHT _ _) -> updateController (c { gunRight = True  })
+    SDL.KeyUp   (SDL.Keysym SDLK_RIGHT _ _) -> updateController (c { gunRight = False })
 
     -- Fire
-    SDL.KeyDown {SDL.Keysym SDLK_SPACE _ _) -> updateController (c { gunClick = True})
-    SDL.KeyUp   {SDL.Keysym SDLK_SPACE _ _) -> updateController (c { gunClick = False})
+    SDL.KeyDown (SDL.Keysym SDLK_SPACE _ _) -> updateController (c { gunFiring = True})
+    SDL.KeyUp   (SDL.Keysym SDLK_SPACE _ _) -> updateController (c { gunFiring = False})
 
     -- Anything else
     _ ->
@@ -261,20 +261,20 @@ updateGameLogic c gs = gs'
                 , gsGamePos  = withinScreenBoundaries (vtotal ^+^ gsGamePos gs)
                 }
 
-      -- Displacement caused by input controller state
-      vtotal = vl ^+^ vr ^+^ vu ^+^ vd
+       -- Displacement caused by input controller state
+       vtotal = vl ^+^ vr ^+^ vu ^+^ vd
 
-      -- Displacement caused by controller in each direction
-      vl = if gunLeft  c then (-1, 0) else (0, 0)
-      vr = if gunRight c then (1,  0) else (0, 0)
-      vu = if gunUp    c then (0, -1) else (0, 0)
-      vd = if gunDown  c then (0,  1) else (0, 0)
+       -- Displacement caused by controller in each direction
+       vl = if gunLeft  c then (-1, 0) else (0, 0)
+       vr = if gunRight c then (1,  0) else (0, 0)
+       vu = if gunUp    c then (0, -1) else (0, 0)
+       vd = if gunDown  c then (0,  1) else (0, 0)
 
 -- Write this for the game state instead
-withinScreenBoundaries :: GameState -> GameState
-withinScreenBoundaries c = c { gsGamePos = (x', y') }
- where x' = inRange (0, width)  (fst (gsGamePos c))
-       y' = inRange (0, height) (snd (gsGamePos c))
+withinScreenBoundaries :: (Int, Int) -> (Int, Int)
+withinScreenBoundaries (x, y) = (x', y')
+ where x' = inRange (0, width)  x
+       y' = inRange (0, height) y
 ```
 
 To make this work you would also need to adapt `gameLoop`, which would
@@ -298,13 +298,35 @@ gameLoop c gs = do
 
   -- Advance game state
   let gs' = updateGameLogic c gs
-  
+
   -- Render
-  render c'
+  render gs'
 
   -- Loop
   gameLoop c' gs'
+
+render :: GameState -> IO ()
+render gs = do
+  screen <- getVideoSurface
+
+  -- 1) Green background
+  let format = SDL.surfaceGetPixelFormat screen
+  green <- SDL.mapRGB format 0 0xFF 0
+  SDL.fillRect screen Nothing green
+
+  -- 2) Gun
+  let (x,y) = gsGamePos gs
+      color = if gsGameFire gs
+                 then Pixel 0xFF0000FF -- red  (alpha 255)
+                 else Pixel 0x0000FFFF -- blue (alpha 255)
+  SDL.filledCircle screen (fromIntegral x) (fromIntegral y) 30 color
+
+  SDL.flip screen
+
 ```
+
+Note that, in the rendering function, all we have done is to gather
+the data from the game state instead of using the controller.
 
 ## Homework
 
