@@ -146,32 +146,33 @@ all multimedia libraries.
 
 ``` haskell
 -- SDL controller-updating function
-updateController :: Controller -> IO Controller
-updateController c = do
-  ev <- SDL.pollEvent
-  case ev of
-    SDL.NoEvent -> return c
+  updateController :: Controller -> IO Controller
+  updateController c = do
+    ev <- SDL.pollEvent
+    case ev of
+      SDL.NoEvent -> return (withinScreenBoundaries c)
 
-    -- Movement
-    SDL.KeyDown {SDL.Keysym SDLK_LEFT  _ _) ->
-      updateController (c { gunPos = withinScreenBoundaries ((-1, 0) ^+^ gunPos c)})
-    SDL.KeyDown {SDL.Keysym SDLK_UP    _ _) ->
-      updateController (c { gunPos = withinScreenBoundaries ((0, -1) ^+^ gunPos c)})
-    SDL.KeyDown {SDL.Keysym SDLK_DOWN  _ _) ->
-      updateController (c { gunPos = withinScreenBoundaries ((0,  1) ^+^ gunPos c)})
-    SDL.KeyDown {SDL.Keysym SDLK_RIGHT _ _) ->
-      updateController (c { gunPos = withinScreenBoundaries ((1,  0) ^+^ gunPos c)})
+      -- Movement
+      SDL.KeyDown (Keysym SDLK_LEFT  _ _)
+        -> updateController (c { gunPos = ((-1, 0) ^+^ gunPos c)})
+      SDL.KeyDown (Keysym SDLK_UP    _ _)
+        -> updateController (c { gunPos = ((0, -1) ^+^ gunPos c)})
+      SDL.KeyDown (Keysym SDLK_DOWN  _ _)
+        -> updateController (c { gunPos = ((0,  1) ^+^ gunPos c)})
+      SDL.KeyDown (Keysym SDLK_RIGHT _ _)
+        -> updateController (c { gunPos = ((1,  0) ^+^ gunPos c)})
 
-    -- Fire
-    SDL.KeyDown {SDL.Keysym SDLK_SPACE _ _) -> updateController (c { gunClick = True})
-    SDL.KeyUp   {SDL.Keysym SDLK_SPACE _ _) -> updateController (c { gunClick = False})
+      -- Fire
+      SDL.KeyDown (Keysym SDLK_SPACE _ _)
+        -> updateController (c { gunFiring = True})
+      SDL.KeyUp   (Keysym SDLK_SPACE _ _)
+        -> updateController (c { gunFiring = False})
 
-    -- Anything else
-    _ ->
-      updateController c  -- Discard any other event
+      -- Anything else
+      _ -> updateController c  -- Discard any other event
 
-(^+^) :: Num a => (a, a) -> (a, a) -> (a, a)
-(^+^) (x1, y1) (x2, y2) = (x1 + y1, x2 + y2)
+  (^+^) :: Num a => (a, a) -> (a, a) -> (a, a)
+  (^+^) (x1, y1) (x2, y2) = (x1 + x2, y1 + y2)
 
 withinScreenBoundaries :: Controller -> Controller
 withinScreenBoundaries c = c { gunPos = (x', y') }
