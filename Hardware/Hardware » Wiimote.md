@@ -85,7 +85,7 @@ main = do
 > ```
 
 If you run the program above, you should see the message "Press 1+2 to
-connect". There is a standard delay of a few seconds, during which you should
+connect". There is a standard delay of a few seconds during which you should
 press the buttons 1 and 2 on the wiimote simultaneously and it will enter
 discovery mode and connect to your computer. If successful, you should receive
 a handle to your wiimote in the form of a `CWiidWiimote` value.
