@@ -84,12 +84,11 @@ which were inconsistent and visually unpleasant.
 Newer computers included more video memory than
 necessary to store one full-screen video image. Programmers could
 then draw a new image in a part of the video memory that was not being
-presented, and later tell the driver to start showing a different part of the
-memory instead. This is called double buffering (one buffer
-for rendering, another for drawing). Newer games feature triple buffering, and
-also allow us to synchronize buffer switching with the monitor refresh rate
-(VSync). To appreciate the difference between all of these, see the following
-video:
+presented, and later tell the video output to start showing a different part of
+the memory instead. This is called double buffering (one buffer for rendering,
+another for drawing). Newer games feature triple buffering, and also allow us
+to synchronize buffer switching with the monitor refresh rate (VSync). To
+appreciate the difference between all of these, see the following video:
 
 <p align="center">
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=ekl9zR-T_6U"
