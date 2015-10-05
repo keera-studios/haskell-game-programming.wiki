@@ -146,8 +146,8 @@ main = do
 
   -- NEW: load image
   image <- SDL.load "bunny1_jump.png"
-  let imgWidth  = surfaceWidth  image
-      imgHeight = surfaceHeight image
+  let imgWidth  = surfaceGetWidth  image
+      imgHeight = surfaceGetHeight image
 
   -- Configuration
   screen <- SDL.setVideoMode 480 320 32 [SWSurface]
@@ -162,7 +162,7 @@ main = do
     SDL.fillRect screen Nothing green
 
     -- NEW: Paste the image surface onto the gree background
-    SDL.blitSurface screen Nothing image (Just (Rect 30 30 imgWidth imgHeight))
+    SDL.blitSurface image Nothing screen (Just (Rect 30 30 imgWidth imgHeight))
 
     -- Double buffering
     SDL.flip screen
