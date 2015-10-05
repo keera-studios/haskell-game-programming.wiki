@@ -77,7 +77,7 @@ flickering.
 ---
 
 NOTE: In the old days, programmers would directly modify the area of the video
-memory that the driver was reading from. As drawing operations took some time
+memory that the graphics card was reading from. As drawing operations took some time
 to complete, the screen would show them as they took place, pixel by pixel,
 which were inconsistent and visually unpleasant.
 
