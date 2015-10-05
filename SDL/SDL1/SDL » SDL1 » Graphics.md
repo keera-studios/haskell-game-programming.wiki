@@ -1,5 +1,7 @@
-SDL graphics can be subdivided in four subchapters: surfaces and image handling,
-text rendering, drawing, and image transformation.
+SDL graphics can be subdivided in four subchapters: (surfaces)[#surfaces] and
+(image handling)[#loading-and-pasting-files], (text
+rendering)[#rendering-text], (drawing)[#drawing-arbitrary-shapes], and image
+transformation.
 
 # Surfaces
 
