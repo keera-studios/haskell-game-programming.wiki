@@ -95,7 +95,9 @@ to follow it's logic. The important ideas to take away are:
   images, events, audio chunks, etc.) to use them later on.
 
 * SDL works at a relatively low level, and it's mostly imperative (IO). Even
-  functions to obtain colors (mapRGB) are monadic.
+  functions to obtain colors (mapRGB) are monadic. (This may impact the level
+at which you reason, require that you use, or build, higher-level abstractions.
+Its monadic interface may also impact the rest of the program.)
 
 * Many games are structured using a game loop (gameLoop), in which one
 senses input, progresses the game state (possibly moving physics), and presents
@@ -105,12 +107,17 @@ games with no physics (board games) or for very simple games.
 # Summary
 
 * SDL is a low-level API for multimedia over input hardware, graphics, sound, etc.
-* SDL subsystems needs to be initialized before they can be used.
-* The SDL API is monadic (it can affect the architecture of the rest of our program).
+
+* The SDL API is monadic.
+
 * Game loops may be appropriate for many kinds of (simple) games, and they work
-by sensing, progressing and rendering.
+by sensing, progressing and rendering. Even if you are building very complex
+multithreaded networked games, simple game loops may prove useful to demo new
+features or to test your game under specific conditions.
+
+* SDL subsystems needs to be initialized before they can be used.
 
 # What next?
 
-* In the [next chapter](), we will present the basics of SDL graphics and
-  animation, and how to work with images and drawings.
+* In the [next chapter](SDL » SDL1 » Graphics), we will present the basics of
+SDL graphics and animation, and how to work with images and drawings.
