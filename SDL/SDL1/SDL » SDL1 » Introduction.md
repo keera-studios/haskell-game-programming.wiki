@@ -13,7 +13,11 @@ data or using the SDL API. Once the resource is no longer needed, it can be
 freed.
 
 With respect to external entities, we can either query them or affect them.
-Let's see a basic example of an SDL application that creates a green window.
+Let's see a basic example of an SDL application that creates a window with
+a changing background. The background is painted green, then red, then blue,
+then green again, and so on.  When you press the space bar, it starts the cycle
+from green.
+
 Many applications and games, especially simple ones, are structured in two
 steps: initialization, and a game loop. The game loop detects changes (user
 input, time passed, etc.), progresses the game, and paints the next image on
@@ -51,7 +55,7 @@ gameLoop n = do
 
 -- Sense user input: consume all pending input, return True
 -- if any event was spacebar down, False otherwise
-detectSpaceDown :: IO ()
+detectSpaceDown :: IO Bool
 detectSpaceDown = do
   userEvent <- SDL.pollEvent
   case userEvent of
