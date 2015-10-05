@@ -301,7 +301,8 @@ size. Note that this is not the best solution in the general case, but it will
 guarantee that, if you work at a resolution higher than 1024x768 (the
 wiimote's), you can at least reach the whole screen.
 
-The following code 
+Let's take a look at a small modification of the previous example
+that carries out these calculations.
 
 ``` haskell
 import Control.Concurrent
