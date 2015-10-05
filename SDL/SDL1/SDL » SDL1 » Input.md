@@ -8,8 +8,8 @@ the queue is empty and there are no more events left the function returns the
 value `NoEvent`.
 
 Events represent changes in the input devices, not the state of the input
-device itself. For instance, when the mouse is moved you will get a MouseMotion
-event, but if it isn't, no event will tell you the mouse position.
+device itself. For instance, when the mouse is moved you will get a `MouseMotion`
+event, but if it isn't moved, no event will tell you the mouse position.
 
 NOTE: To remember the last known mouse position, your game input subsystem
 should define its own `Controller` which holds the last known state of the
