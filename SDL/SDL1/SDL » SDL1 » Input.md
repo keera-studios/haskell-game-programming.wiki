@@ -54,11 +54,11 @@ updateController c = do
   ev <- SDL.pollEvent
   case ev of
     -- Mouse interaction
-    SDL.MouseButtonUp   _ _ SDL.ButtonLeft
+    SDL.MouseButtonUp _ _ SDL.ButtonLeft
       -> updateController (c { gunFiring = False })
     SDL.MouseButtonDown _ _ SDL.ButtonLeft
       -> updateController (c { gunFiring = True  })
-    SDL.MouseMotion     _ _ x y
+    SDL.MouseMotion _ _ x y
        -> updateController (c { gunPos = (x,y) })
 
     -- End of queue or any other event
