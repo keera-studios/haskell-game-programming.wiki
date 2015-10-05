@@ -187,7 +187,7 @@ infrared leds positioned on the ends of the bar, facing the user. The IR
 sources, sitting on top of the monitor, provide a way to know where the wiimote is
 pointing to.
 
-:star: Limits of one wii bar and advanced applications
+:star: **Limits of one wii bar and advanced applications**
 
 > To know what the user is pointing towards, one needs to know her location
 > with respect to the TV. Some games assume your location does not change.
