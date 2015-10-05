@@ -27,7 +27,7 @@ only introduce the main two functions.
 ## Detecting current time
 
 Detecting the current time is essential to provide realistic animations and
-physics. 
+physics.
 
 PLACE FOR A VISUAL EXAMPLE
 
@@ -114,6 +114,10 @@ graphics cards and/or libraries may work better with certain precision
 (for instance, many libraries still use Floats).
 
 ### Homework
+
+* Modify the previous program to print the report every 10 seconds. Is the
+reported average higher or lower than when you report every 5 seconds?
+Do you know why?
 
 * Modify the previous program to print the report every 100 frames
 
