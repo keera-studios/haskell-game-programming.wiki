@@ -31,8 +31,8 @@ event, but if it isn't moved, no event will tell you the mouse position.
 ## Mouse events
 
 SDL provides access to three kinds of mouse events: a mouse button being depressed,
-a mouse button being released, and the mouse being moved. When both things happen,
-you will receive two events (in no particular order).
+a mouse button being released, and the mouse being moved. When both things happen (being
+moved and/or clicked), you will receive two events (in no particular order).
 
 Following the above recommendation, we are going to write a controller for a shooting
 game in which holding the mouse button down means firing continuously.
