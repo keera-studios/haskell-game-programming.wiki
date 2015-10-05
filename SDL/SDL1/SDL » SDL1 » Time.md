@@ -36,11 +36,11 @@ should be straightforward to understand:
 
 ````haskell
 import Control.Monad   (forever)
-import Graphics.IO.SDL as SDL
+import Graphics.UI.SDL as SDL
 
 main :: IO ()
 main = do
-  SDL.Init [InitAll]
+  SDL.init [InitVideo]
   screen <- SDL.setVideoMode 480 320 32 [SWSurface]
   forever $ do
     let format = surfaceGetPixelFormat screen
@@ -50,7 +50,7 @@ main = do
 
     -- NEW
     n <- SDL.getTicks
-    putStrLn n
+    print n
 ```
 
 The first part of this example is the same in the first lesson. The second part illustrates
