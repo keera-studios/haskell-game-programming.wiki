@@ -109,7 +109,9 @@ render lastTime numFrames = do
 There is no strong reason behind using floats vs using a type with more
 precision like a double, although the kinds of numbers that you are likely to
 obtain will probably be relatively large and the error introduced by your own
-counting operations may be too large for small differences to matter.
+counting operations may be too large for small differences to matter. Some
+graphics cards and/or libraries may work better with certain precision
+(for instance, many libraries still use Floats).
 
 ### Homework
 
