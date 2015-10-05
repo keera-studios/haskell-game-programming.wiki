@@ -72,7 +72,7 @@ main = do
 
 :key: **Compilation**
 
-> GHC's Runtime System uses a POSIX signal that is needed by cwiid to interact with the
+> GHC's Runtime System uses a POSIX signal needed by cwiid to interact with the
 > wiimote. To make wiimotes work on linux, you need to disable the RTS clock
 > completely[<sup>**2**</sup>](#footnotes). Compile your program with the flag
 > `-rtsopts` and pass the runtime option `-V0` to your program during
