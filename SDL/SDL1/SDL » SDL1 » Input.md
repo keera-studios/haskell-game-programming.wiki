@@ -11,7 +11,7 @@ Events represent changes in the input devices, not the state of the input
 device itself. For instance, when the mouse is moved you will get a `MouseMotion`
 event, but if it isn't moved, no event will tell you the mouse position.
 
-:star: From event to state, ant its meaning
+:star: **From event to state, and its meaning**
 
 > To remember the last known mouse position, your game input subsystem
 > should define its own `Controller` which holds the last known state of the
