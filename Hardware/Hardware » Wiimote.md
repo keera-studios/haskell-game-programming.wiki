@@ -295,7 +295,7 @@ horizontal reflection (by subtracting the X coordinate from the camera image's
 width, a fixed 1024), and vertical translation (subtracting 384, half of 768,
 from the Y coordinate).
 
-The forth problem can be done by transforming the coordinates into relative
+The fourth problem can be done by transforming the coordinates into relative
 coordinates (eg. 50% left, 32% up) and then multiplying them by the screen
 size. Note that this is not the best solution in the general case, but it will
 guarantee that, if you work at a resolution higher than 1024x768 (the
