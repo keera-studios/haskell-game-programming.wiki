@@ -162,14 +162,17 @@ to "Down" whenever the button is depressed.
   and review other buttons available. Modify the program above to get the state of
   other buttons.
 
-* If you did the SDL input lesson, modify the program REFNEEDED to use the
-  wiimote instead of a keyboard. (Note: theoretically, you could create an
-  intermediate layer that turns wiimote state changes into [SDL user
+* If you did the SDL input lesson, modify the second version of [this
+  program](SDL-»-SDL1-»-Input#keyboard-events) to use the wiimote instead of a
+  keyboard. (Note: you could create an intermediate layer that turns wiimote
+  state changes into [SDL user
   events](http://hackage.haskell.org/package/SDL-0.6.5.1/docs/Graphics-UI-SDL-Events.html)
   and keep a uniform game interface. If you end up doing something so
   sophisticated, please send us a link. However, the purpose of this exercise is
   just to modify the program to use a Wiimote as the input device, in the
-  simplest way possible.)
+  simplest way possible, that is, by writing a new `updateController` function
+  that polls the wiimote and adjusts the controller to reflect the wiimote's
+  state.)
 
 # Accelerometers
 
