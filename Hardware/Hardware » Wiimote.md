@@ -381,7 +381,8 @@ half of the wiimote camera).
 
 The subsequent divisions by the screen resolution (1024 x 384, since we are
 only considering one half of the camera image) and multiplications by game size
-(`finX`, `finY`) transform from camera units into screen units.
+(`finX`, `finY`) transform from camera units into screen units. What remains
+is then to paint the circles on the screen.
 
 ## Shooting at the screen
 
