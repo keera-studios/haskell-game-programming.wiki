@@ -60,22 +60,23 @@ A common calculation is to report the number of frames per second (or time per f
 
 ```haskell
 import Control.Monad   (forever)
-import Graphics.IO.SDL as SDL
+import Graphics.UI.SDL as SDL
 
 main :: IO ()
 main = do
-  SDL.Init [InitAll]
-  screen <- SDL.setVideoMode 480 320 32 [SWSurface]
+  SDL.init [InitVideo]
+  _ <- SDL.setVideoMode 480 320 32 [SWSurface]
 
   -- We need the start time, so that the first
   -- report is reliable (in case setting up SDL
   -- takes too long)
   lastTime <- getTicks
-  render lastTime 0
+  render (fromIntegral lastTime) 0
 
 render :: Int -> Int -> IO ()
 render lastTime numFrames = do
     -- Do something expensive, like drawing on the screen
+    screen <- SDL.getVideoSurface
     let format = surfaceGetPixelFormat screen
     green <- SDL.mapRGB format 0 0xFF 0
     SDL.fillRect screen Nothing green
@@ -83,8 +84,10 @@ render lastTime numFrames = do
 
     -- NEW: report FPS every second
     newTime <- SDL.getTicks
-    let timeNextReport = lastTime + 1000                       -- print one report per second
-        timeDiff       = newTime - lastTime                    -- time passed since last report
+    let newTime' = fromIntegral newTime
+
+    let timeNextReport = lastTime + 1000         -- print one report per second
+        timeDiff       = newTime' - lastTime     -- time passed since last report
 
         -- Time passed, in seconds
         timeDiffSecs :: Float
@@ -96,12 +99,13 @@ render lastTime numFrames = do
 
     -- Print report and start over,
     -- or continue looping and increase number of frames
-    if newTime > timeNextReport
-      then do putStrLn fps
-              render newTime 0
+    if newTime' > timeNextReport
+      then do print fps
+              render newTime' 0
       else render lastTime (numFrames + 1)
+
 ```
-  
+
 There is no strong reason behind using floats vs using a type with more
 precision like a double, although the kinds of numbers that you are likely to
 obtain will probably be relatively large and the error introduced by your own
