@@ -11,18 +11,20 @@ Events represent changes in the input devices, not the state of the input
 device itself. For instance, when the mouse is moved you will get a `MouseMotion`
 event, but if it isn't moved, no event will tell you the mouse position.
 
-NOTE: To remember the last known mouse position, your game input subsystem
-should define its own `Controller` which holds the last known state of the
-input controller. The Controller does not need to be low-level or match the
-input device exactly, it can be abstract and adapted to your game. Know,
-however, that the same input event or controller state may have completely
-different interpretations during gameplay: for instance, a click on the screen
-may be interpreted as a menu activation at the beginning, selecting an option
-later on and firing a gun during the game. The controller will not be the last
-layer of abstraction between your input subsystem and the game logic, but it
-will be the first. The controller will also make it easier to abstract your game
-from SDL-specifics, which will be useful if you later consider using a different
-version of SDL or a completely different multimedia library.
+:star: From event to state, ant its meaning
+
+> To remember the last known mouse position, your game input subsystem
+> should define its own `Controller` which holds the last known state of the
+> input controller. The Controller does not need to be low-level or match the
+> input device exactly, it can be abstract and adapted to your game. Know,
+> however, that the same input event or controller state may have completely
+> different interpretations during gameplay: for instance, a click on the screen
+> may be interpreted as a menu activation at the beginning, selecting an option
+> later on and firing a gun during the game. The controller will not be the last
+> layer of abstraction between your input subsystem and the game logic, but it
+> will be the first. The controller will also make it easier to abstract your game
+> from SDL-specifics, which will be useful if you later consider using a different
+> version of SDL or a completely different multimedia library.
 
 # Input events
 
