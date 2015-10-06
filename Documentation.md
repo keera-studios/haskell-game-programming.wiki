@@ -8,6 +8,17 @@ Here you will find information regarding:
 preferences, menus, data structures.
 * Functional Reactive Programming.
 
+If this is your first time
+doing game programming in Haskell, I would recommend the follow this sequence:
+
+* [SDL 1.2](SDL » SDL1)
+* [Input hardware: wiimotes](Hardware » Wiimote)
+* [[Game Programming Concepts]]
+
+After that, or if you are an experienced game programmer, or just a rebel
+spirit dressed like a mere mortal, feel free to jump directly to any section you
+want.
+
 ## Low-level Game Programming in Haskell
 
 Low-level game programming in Haskell is done via bindings (Haskell
