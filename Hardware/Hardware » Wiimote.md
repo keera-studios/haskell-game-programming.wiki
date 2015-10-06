@@ -386,6 +386,14 @@ is then to paint the circles on the screen.
 
 ## Shooting at the screen
 
+TO BE COMPLETED: This section should explain how to apply a perspective
+transform to turn wiimote coordinates with 4 points after calibration
+into precise screen coordinates.
+
+Could be used for shooting games, or to create a wiimote-whiteboard program.
+
+END OF TO BE COMPLETED
+
 # Installation
 
 To write Haskell programs with Wiimote support, you need a linux computer,
