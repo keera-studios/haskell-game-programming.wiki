@@ -28,7 +28,7 @@ perform efficiently, without draining your device's battery and letting you
 download the latest season of Breaking Bad in the background. Your games will
 be featured on online listings open to comments, ratings and discussions, and
 for every supporter and lover you will get two demanding teenagers with very low
-tolerance for failure who will rate your app -10 because it did not have
+tolerance for failure who will rate your app -10 because it did not
 use their 3000 USD graphics card newest extension for particle effects.
 
 As you read the above, you will probably understand that game development is,
