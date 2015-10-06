@@ -24,7 +24,7 @@ There are two ideas captured in FRP:
 * How to define *changing values* (defined in terms of other changing values), and
 * how to make those values *depend on the past and the present*.
 
-# It's all about the time
+# It's all about time
 
 FRP addresses the concerns above by introducing the idea of time. A value
 that changes over time is a value that depends on time. A value that depends
@@ -37,6 +37,14 @@ That is the basis of FRP. All the ideas, problems, optimisations, quirks, and
 papers work on variations of that idea, on giving them precise meaning under
 certain assumptions or in some environments, and on providing an efficient way
 of working with those abtractions.
+
+:star: **Remember the time(*
+
+> Remember, the keyword in Functional Reactive Programming is not *Reactive*,
+> it's *Time*. Reactivity is a nice side effect of the model (and it's also the
+> intended usage), but the core idea is the introduction of time in the
+> equations. You can do reactive programming in Haskell without explicit time,
+> and it is Functional Programmming too, but FRP is a temporal abstraction.
 
 ## Continuous output
 
