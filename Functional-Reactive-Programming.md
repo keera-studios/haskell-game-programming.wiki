@@ -53,10 +53,17 @@ pictures at different times.
 1878. Left, still images. Right, animation created from still images.</em></sup>
 </p>
 
+We could, of course, provide a list of frames and to be rendered at different
+times, but we could also describe the image in terms of time.
 For instance, a ball moving around the screen could be produced by rendering
 the still picture of a ball at a different position every time. The position
-**can** depend on the time:
+**could** depend on the time:
 ``` haskell
+let rotationRadius = 300 -- pixels
+    x = centerX + cos rotationRadius
+    y = centerY + sin rotationRadius
+in translate stillBall (x,y)
+```
 
 FRP is applied, in practice, as follows:
 
