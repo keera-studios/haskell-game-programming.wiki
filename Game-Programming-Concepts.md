@@ -85,7 +85,7 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
 
 # Architectural patterns
 
-# The game loop
+## The game loop
 
 Games are interactive visualizations and, as such, they need to process user
 input and produce continuous video and/or audio. 
@@ -191,7 +191,7 @@ that should not or can not be polled regularly.
 
 NOTE: Introduce async structure or point to chapter on async games.
 
-## State machine
+## State machines
 
 During gameplay, your game transitions over several states. At the beginning,
 it will probably show a *loading* splash screen to let users know there should
@@ -249,12 +249,13 @@ new input to produce an ever changing state.
 
 PLACE FOR AN EXAMPLE WITHOUT FRP, ONE WITH FRP.
 
+# End points and IO
 
-# Views
+## Interactive cameras and views
 
 A common pattern in interactive applications is that the same entity that
 consumes or presents output also produces input. This may obviously true
-for players: they are he ultimate consumers and producers. With this abstraction
+for players: they are the ultimate consumers and producers. With this abstraction
 in mind AI-controlled players can also been as pairs of consumer/producer:
 they take the game state, "show" it (to an intelligent agent/function),
 and produce a set of actions pertaining to some of the players.
