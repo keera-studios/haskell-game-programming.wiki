@@ -49,7 +49,7 @@ pictures at different times.
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion.jpg" width="240" />
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion-anim.gif" width="240" />
 <br />
-<sup><em>Photographer Eadwear Muybridge's pictures of <em>The Horse in Motion</em>, from
+<sup><em>Photographer Eadwear Muybridge's pictures of </em>The Horse in Motion<em>, from
 1878. Left, still images. Right, animation created from still images.</em></sup>
 </p>
 
