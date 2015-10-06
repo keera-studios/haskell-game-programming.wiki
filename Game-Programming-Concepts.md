@@ -54,8 +54,8 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
 
 * Architectural patterns for increased abstraction, scalability and/or performance.
 
-  Synchronous and asynchronous game loops, state machines, time transformations
-  and pausing, Functional Reactive Programming.
+  *Synchronous and asynchronous game loops, state machines, time transformations
+  and pausing, Functional Reactive Programming.*
 
   <!-- Consult this chapter if you want to understand common patterns that appear
   > in nearly every game, where to read about possible solutions and how
@@ -71,9 +71,9 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
 -->
 * Multimedia, end points and IO.
 
-  Visual IO (rendering, animations, z-axis, 2.5 and 3D, scrolling, parallax scrolling,
+  *Visual IO (rendering, animations, z-axis, 2.5 and 3D, scrolling, parallax scrolling,
   cameras, on-screen Heads-Up Displays, asset management), Audio (background music,
-  effects, audio synchronization), Network and AI players.
+  effects, audio synchronization), Network and AI players.*
 
   <!-- Consult this chapter if you want to learn about how to accommodate rendering in your
   > program, how to implement different rendering techniques, how to transform raw on-screen
@@ -97,7 +97,8 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
 
 * Physics.
 
-  Physics and collisions.
+  *Physics and collisions, potential lacks and performance demands of different
+  algorithms.*
 
   <!-- Consult this chapter if you want to understand more about the different ways
   > of implementing physics, detecting collisions, the potential lacks of each
@@ -105,7 +106,8 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
 
 * Robustness.
 
-  Error handling, testing, performance analysis.
+  *Error handling, testing, debugging, collecting player data, performance
+  analysis.*
 
   <!-- Consult this chapter if you want to understand how to produce meaning errors
   > while the game is running, how to collect that data to process it later, and
@@ -113,7 +115,7 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
 
 * Usability.
 
-  Saving or interrupting the game, Preferences, Reconfigurable input devices.
+  *Saving or interrupting the game, Preferences, Reconfigurable input devices.*
 
   <!-- Consult this chapter if you want to understand how to add common usability
   > features, like saving and restarting, preferences, etc. -->
