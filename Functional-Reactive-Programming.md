@@ -99,3 +99,49 @@ we are also using a signal to create another signal.
 > Some FRP papers call these changing values *Behaviors*, and they also
 > talk about events. Do not despair, we will get to that. In the current text
 > you can think of Signals as equivalent to Behaviors.
+
+# Continuous input
+
+Using this abstraction one can also model system input. For instance, the mouse
+is **always** at some position (as long as it is plugged), even if our system
+polls the mouse at a specific rate.
+
+We can express equations based on this time-dependent mouse position, and
+thus focus on their true meaning.
+
+``` haskell
+ballAtMousePos :: Signal Picture
+ballAtMousePos time = translate stillBall (mousePosition time)
+ where -- Config settings
+       rotationRadius = ... -- pixels
+```
+
+PLACE FOR AN IMAGE
+
+Now we would have a ball that is always where the mouse is. We can even
+combine the two, and present a ball circling around the mouse:
+
+``` haskell
+ballAroundMousePos :: Signal Picture
+ballAroundMousePos time = translate stillBall (x,y)
+ where (mX, mY) = mousePos time
+       x        = mX + rotationRadius * cos time
+       y        = mY + rotationRadius * sin time
+       -- Config settings
+       rotationRadius = ... -- pixels
+```
+
+PLACE FOR AN IMAGE
+
+Now, the above approach is all good, but there are a few potential problems with it
+(it's ok if you haven't thought about them, we forgive you):
+
+* What happens if you ask for the mouse position 10 years in the future (or any time
+in the future)? Should the system hang? Does it even make sense to ask for that?
+
+* What happens if you ask for the mouse position 10 years in the past? Does it need
+to remember all the past?
+
+* Functions that do IO in Haskell have IO signatures. While `rotatingBall` has
+a pure meaning for all time (it does not depend on external input),
+`ballAroundMousePos` does.  What are the consequences and possible issues?
