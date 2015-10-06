@@ -52,7 +52,7 @@ Haskell application that uses a Wiimote to interact with it. In chapter
 > Currently cwiid is only available for Linux. If your game uses wiimotes,
 > consider allowing an alternative input method (if possible), and disabling
 > all wii-related code on Windows and MacOSX. See
-> [Haskanoid](https://github.com/ivanperez-keera/haskanoid) for an example of
+> <a href="https://github.com/ivanperez-keera/haskanoid" target="_blank">Haskanoid</a> for an example of
 > how to use the C preprocessor and cabal flags to implement conditional wiimote
 > support for different OSs.
 
