@@ -106,7 +106,7 @@ user enters '0' while in state 'x', the game can/will transition to state 'y'".
 The initial state can be marked with an arrow pointing towards it, and final
 states are often circled twice.
 
-:star: *Representation*
+:star: **Representation**
 
 > There are other ways of representing state machines. The machine's output
 > can also be included in the diagram. See REFERENCES for alternative
@@ -134,7 +134,7 @@ create a type to represent the possible input, one to represent the
 state while in the menu, and create one function that processes
 new input to produce an ever changing state.
 
-:star: *Change*
+:star: **Change**
 
 > Such a function would need to have access to the current state to produce the
 > new one. Different abstractions that address this are monads, arrows,
@@ -207,7 +207,7 @@ programming to implement it, with the advantages that provides (simpler code,
 equational reasoning, compiler optimisations, higher-level descriptions,
 declarativeness, parallelism, testing).
 
-:star: FRP
+:star: **FRP**
 
 > The FRP implementation Yampa contains an execution function called
 > `reactimate` that implements a game loop parameterised over an input
@@ -232,10 +232,10 @@ functions more than once per cycle to running them asynchronously. Introducing
 asynchronicity (threads) also increases game complexity, as it requires
 handling shared memory, signaling, delays, blocks and deadlocks.
 
-:star: OpenGL and HGL: unless you have something better to do...
+:star: **OpenGL and HGL: unless you have something better to do...**
 
-> OpenGL includes a function that can execute one game loop iteration 
-> when the thread is idle (not rendering). 
+> OpenGL includes a function that can execute one game loop iteration
+> when the thread is idle (not rendering).
 
 NOTE: So what?
 
