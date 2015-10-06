@@ -43,8 +43,9 @@ of working with those abtractions.
 > Remember, the keyword in Functional Reactive Programming is not *Reactive*,
 > it's *Time*. Reactivity is a nice side effect of the model (and it's also the
 > intended usage), but the core idea is the introduction of time in the
-> equations. You can do reactive programming in Haskell without explicit time,
-> and it is Functional Programmming too, but FRP is a temporal abstraction.
+> equations. You can do IO-based reactive programming in Haskell without time.
+> Many so-called FRP implementations are F;RP, or just RP, but FRP is a
+> temporal abstraction.
 
 ## Continuous output
 
