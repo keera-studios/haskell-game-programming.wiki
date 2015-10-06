@@ -177,6 +177,213 @@ to "Down" whenever the button is depressed.
 
 # Infrared
 
+The wiimote has an infrared camera and is capable to detecting and tracking up
+to 4 sources of IR with 1024x768 resolution (the hardware is 128x96 monochrome,
+but uses subpixel analysis to detect small variations and provide greater
+precision).
+
+Wii consoles come with a device commonly known as the wii bar, which contains
+infrared leds positioned on the ends of the bar, facing the user. The IR
+sources, sitting on top of the monitor, provide a way to know where the wiimote is
+pointing to.
+
+:star: **Limits of one wii bar and advanced applications**
+
+> To know what the user is pointing towards, one needs to know her location
+> with respect to the TV. Some games assume your location does not change.
+> You can also determine absolute location and distance by including a third
+> IR source, provided that you know the positions and distances between
+> each IR led and not all three are co-aligned. One easy way to do so is to
+> include a second IR bar and carry out a perspective transformation. 
+
+The IR data is provided in an list. Note that, even if a point is temporarily
+lost or out of screen boundaries, the wiimote will still hold data for it in an
+attempt to track it and will successfully detect it when it appears in its
+visual field again.
+
+## Basic IR data
+
+Our first example will show IR data as provided by the wiimote, without any
+manipulation. This will help you understand how the low-level API works,
+and how it actually tracks points.
+
+``` haskell
+import Control.Monad
+import Graphics.UI.SDL            as SDL
+import Graphics.UI.SDL.Primitives as SDL
+import System.CWiid
+
+main :: IO ()
+main = do
+  SDL.init [InitVideo]
+
+  screen <- SDL.setVideoMode width height 32 [SWSurface]
+
+  putStrLn "Initializing WiiMote. Please press 1+2 to connect."
+  wm <- cwiidOpen
+  case wm of
+    Nothing      -> putStrLn "Could not connect"
+    Just wiimote -> do
+      putStrLn "Connected"
+
+      -- NEW
+
+      -- Enable different sensors (15 = 1 + 2 + 4 + 8):
+      -- 1 for status, 2 for buttons, 4 for accelerometers, and 8 for IR.
+      cwiidSetRptMode wiimote 15
+
+      -- "game" loop
+      forever $ do
+        irs   <- cwiidGetIR wiimote
+
+        -- Render
+        let format = surfaceGetPixelFormat screen
+        white <- mapRGB format 255 255 255
+        fillRect screen Nothing white
+
+        forM_ irs $ \ir -> do
+          let x = fromIntegral $ cwiidIRSrcPosX ir
+              y = fromIntegral $ cwiidIRSrcPosY ir
+          circle screen x y 30 (Pixel 0x0000FFFF)    
+
+        SDL.flip screen
+
+width :: Num a => a
+width = 1024
+
+height :: Num a => a
+height = 768
+```
+
+The most important bits are in the last 10 lines of `main`, inside the game
+loop, which collected the data with `cwiidGetIR` and, for each IR point,
+obtains the coordinates and uses them to show a circle in its place on the
+screen.
+
+### Homework
+
+* The Hcwiid library also provides a "valid" boolean field for each IR source,
+which determines whether it is being actually seen or just "remembered", and
+an `Int` size field. Modify the example above to paint the circles in sizes
+proportional to the IR source's size and colors that reflect their validity.
+
+## Reflecting and adjusting the input data
+
+If you've tried the example above, you'll know well enough that the source
+is reflected: when you move right, the leds move left. That's because you
+are painting the image as seen by the camera.
+
+To use the wiimote as a game controller, you need to know what the user
+is pointing towards. There is a more general way of approaching this
+problem using high-school algebra, but we are going to explore
+the simplest solution first to try and understand the transformations
+involved.
+
+We need to transform multiple IR sources in camera coordinates into
+one unique IR source in screen coordinates:
+
+* The wiimote provides multiple IR sources.
+* The IR source positions are horizontally reflected.
+* The mid point for the camera is the highest point on our screen (if
+  the wii bar sits on top of the monitor).
+* The IR positions are in a 1024x768 space, but your game may work with a
+  different resolution.
+
+Addressing the first point can be done by calculating the mid point between of
+the IR sources. Addressing the second and third can be done by a composition of
+horizontal reflection (by subtracting the X coordinate from the camera image's
+width, a fixed 1024), and vertical translation (subtracting 384, half of 768,
+from the Y coordinate).
+
+The fourth problem can be done by transforming the coordinates into relative
+coordinates (eg. 50% left, 32% up) and then multiplying them by the screen
+size. Note that this is not the best solution in the general case, but it will
+guarantee that, if you work at a resolution higher than 1024x768 (the
+wiimote's), you can at least reach the whole screen.
+
+Let's take a look at a small modification of the previous example
+that carries out these calculations.
+
+``` haskell
+import Control.Concurrent
+import Control.Monad
+import Graphics.UI.SDL as SDL
+import Graphics.UI.SDL.Primitives as SDL
+import System.CWiid
+import Data.IORef
+
+main :: IO ()
+main = do
+  SDL.init [InitVideo]
+
+  screen <- SDL.setVideoMode width height 32 [SWSurface]
+
+  putStrLn "Initializing WiiMote. Please press 1+2 to connect."
+  wm <- cwiidOpen
+  case wm of
+    Nothing      -> putStrLn "Could not connect"
+    Just wiimote -> do 
+      putStrLn "Connected"
+
+      -- NEW
+      -- Enable different sensors (15 = 1 + 2 + 4 + 8):
+      -- 1 for status, 2 for buttons, 4 for accelerometers, and 8 for IR.
+      cwiidSetRptMode wiimote 15
+
+      -- "game" loop
+      forever $ do
+        irs   <- cwiidGetIR wiimote
+        
+        -- Obtain positions of leds 1 and 2 (with a normal wii bar, those
+        -- will be the ones we use).
+        let led1 = irs!!0
+            led2 = irs!!1
+        
+        -- Calculate mid point between sensor bar leds
+        let posX = ((cwiidIRSrcPosX led1) + (cwiidIRSrcPosX led2)) `div` 2
+            posY = ((cwiidIRSrcPosY led1) + (cwiidIRSrcPosY led2)) `div` 2
+        
+        -- Calculate proportional coordinates
+        let propX = fromIntegral (1024 - posX) / 1024.0
+            propY = fromIntegral (max 0 (posY - 384)) / 384.0
+        
+        -- Calculate game area coordinates
+        let finX  = width  * propX
+            finY  = height * propY
+        
+        -- Render
+        let format = surfaceGetPixelFormat screen
+        white <- mapRGB format 255 255 255
+        fillRect screen Nothing white
+
+        when (length irs > 1) $ void $ do
+          -- Type transformation Int -> Int16
+          let x = round finX
+              y = round finY
+          filledCircle screen x y 30 (Pixel 0xFF0000FF)
+
+        SDL.flip screen
+ 
+width :: Num a => a
+width = 1400
+
+height :: Num a => a
+height = 1050
+```
+
+The code addresses the fact that there are multiple sources in the definition
+of `posX` and `posY`, by taking the average of the first two leds.
+
+The second and third point are addressed with the calculations:
+* 1024 - posX, the reflected X coordinate.
+* max 0 (posY - 384), the rebased Y coordinate, capped at 384 (the bottom
+half of the wiimote camera).
+
+The subsequent divisions by the screen resolution (1024 x 384, since we are
+only considering one half of the camera image) and multiplications by game size
+(`finX`, `finY`) transform from camera units into screen units. What remains
+is then to paint the circles on the screen.
+
 ## Shooting at the screen
 
 # Installation
