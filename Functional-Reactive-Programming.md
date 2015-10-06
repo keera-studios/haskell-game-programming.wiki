@@ -21,8 +21,8 @@ changing values, so that all get updated when any of them is.
 > not action.
 
 There are two ideas captured in FRP:
-* Changing values (defined in terms of other changing values).
-* Values that depend on past values or past input.
+* How to define changing values (defined in terms of other changing values), and
+* how to make those values depend on the past and the present.
 
 FRP is applied, in practice, as follows:
 
