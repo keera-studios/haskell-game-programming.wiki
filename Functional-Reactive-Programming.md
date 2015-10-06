@@ -10,12 +10,15 @@ Concepts in your program, such as the text of a widget, or the lives the player
 has left, change as the program moves forward. This is true, in general, for
 any part of your program that represents a changing state.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/openofficecalc.png" />
-</p>
-
 FRP is an abstraction to describe these changing values in terms of other
 changing values, so that all get updated when any of them is.
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/openofficecalc.png" width="240" />
+<sup>Like in a spreadsheet, values change over time. Reactive programming is
+an abstraction to define values in terms of other (changing) values, so that
+updates propagate to all values affected.</sup>
+</p>
 
 :star: **Fancy language for fancy people with glasses**
 
