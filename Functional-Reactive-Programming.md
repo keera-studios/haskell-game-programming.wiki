@@ -24,6 +24,35 @@ There are two ideas captured in FRP:
 * How to define *changing values* (defined in terms of other changing values), and
 * how to make those values *depend on the past and the present*.
 
+# It's all about the time
+
+FRP addresses the concerns above by introducing the idea of time. A value
+that changes over time is a value that depends on time. A value that depends
+on the past, depends on the other values (or itself) at previous times.
+We call these changing values Signals:
+
+Signal a = Time -> a
+
+That is the basis of FRP. All the ideas, problems, optimisations, quirks, and
+papers work on variations of that idea, on giving them precise meaning under
+certain assumptions or in some environments, and on providing an efficient way
+of working with those abtractions.
+
+## Continuous output
+
+Let's imagine, for instance, that we want to describe continuous output. On
+your computer, at any point in time, a still image is rendered on the screen.
+To create an animation (as we do in games) we can just provide different
+pictures at different times.
+
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion.jpg" />
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion-anim.gif" />
+
+For instance, a ball moving around the screen could be produced by rendering
+the still picture of a ball at a different position every time. The position
+**can** depend on the time:
+``` haskell
+
 FRP is applied, in practice, as follows:
 
 * Values that change over time are called *Signals*. Signals can be defined
