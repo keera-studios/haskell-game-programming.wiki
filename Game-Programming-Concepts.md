@@ -48,27 +48,39 @@ existing modules and definitions in our code. In general we will provide a
 pattern that captures the core idea and a default implementation that
 works well in many cases.
 
-Most games need to address many of the following concerns:
-* Asset management (locating assets, loading them, using them, freeing them,
-recovering from errors loading assets, showing info about loading progress).
-* Physics and collisions (simulating a realistic world)
-* Error handling (reporting useful information while keeping the game running).
-* STARTED Cameras (projections, interaction).
-* Asynchronicity (communciation of different threads running different subcomponents).
-* Audio (background music, sound effects, audio synchronisation).
-* Menus (configuring preferences, jumping to specific parts of the game,
-resuming the game).
-* Preferences.
-* PSEUDO-STARTED Animations.
-* STARTED Backgrounds and scrolling effects.
-* STARTED Z-axis (in 2.5, parallax or 3D).
-* Reconfigurable input devices.
-* Saving or interrupting the game.
-* Time transformations and alterations: pausing
-* Testing.
-* STARTED On-screen HUDS.
-* Network communication.
-* AI.
+We are going to divide the problems above in the following sections. Note that
+the classification does not necessarily indicate how we classify the solutions (for
+instance, a solution could use a temporal abstraction to drive *rendering*).
+
+* Architectural patterns for increased abstraction, scalability and/or performance
+  * Asynchronicity (communication of different threads running different subcomponents).
+  * Time transformations and alterations: pausing
+  * Functional Reactive Programming
+  * State machines
+    * Menus (configuring preferences, jumping to specific parts of the game,
+    resuming the game).
+* End points and IO
+  * Visual IO
+    * Rendering
+      * PSEUDO-STARTED Animations.
+      * STARTED Z-axis (in 2.5, parallax or 3D).
+    * STARTED Cameras (projections, interaction).
+    * STARTED Backgrounds and scrolling effects.
+    * STARTED On-screen HUDS.
+    * Asset management (locating assets, loading them, using them, freeing them,
+      recovering from errors loading assets, showing info about loading progress).
+  * Audio (background music, sound effects, audio synchronisation).
+  * Network communication.
+  * AI.
+* Robustness
+  * Error handling (reporting useful information while keeping the game running).
+  * Testing.
+* Usability
+  * Saving or interrupting the game.
+  * Preferences.
+* Physics
+  * Physics and collisions (simulating a realistic world)
+  * Reconfigurable input devices.
 
 # Architectural patterns
 
