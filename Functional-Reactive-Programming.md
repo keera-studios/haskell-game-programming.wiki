@@ -17,9 +17,10 @@ changing values, so that all get updated when any of them is.
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/openofficecalc.png" width="240" />
 <br />
 <sup>FRP is
-an abstraction to define changing values in terms of other (changing) values, so that
-changes to one value are updated throughout the program, like in a spreadsheet, in which
-changes to one cell affect the values in other cells.</sup>
+an abstraction to define changing values in terms of other (changing) values.
+This way, whenever a value changes, any other value that depends on it is also
+updated.  This is similar to a spreadsheet, in which changes to one cell affect
+the values in other cells.</sup>
 </p>
 
 :star: **Fancy language for fancy people with glasses**
