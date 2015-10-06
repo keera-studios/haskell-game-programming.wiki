@@ -48,9 +48,7 @@ existing modules and definitions in our code. In general we will provide a
 pattern that captures the core idea and a default implementation that
 works well in many cases.
 
-We are going to divide the problems above in the following sections. Note that
-the classification does not necessarily indicate how we classify the solutions (for
-instance, a solution could use a temporal abstraction to drive *rendering*).
+We are going to divide the problems above in the following sections:
 
 * [Architectural patterns for increased abstraction,
   scalability and/or performance](Architectural Patterns).
