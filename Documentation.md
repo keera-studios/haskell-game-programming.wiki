@@ -9,7 +9,7 @@ preferences, menus, data structures.
 * Functional Reactive Programming.
 
 If this is your first time
-doing game programming in Haskell, I would recommend the follow this sequence:
+doing game programming in Haskell, I would recommend this sequence:
 
 * [SDL 1.2](SDL » SDL1)
 * [Input hardware: wiimotes](Hardware » Wiimote)
