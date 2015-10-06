@@ -77,11 +77,14 @@ rotatingBall time = translate stillBall (x,y)
        rotationRadius = ... -- pixels
 ```
 
-What's interesting about this approach is that we could be as precise as we
-want with time, and the rotating ball would always have a precise meaning and a
-smooth, continuous animation. If we move from a machine that renders at 120 FPS
-instead of the usual 60 Hz, the animation keeps working perfectly fine because
-the actual time is used in the equations.
+Sure, continuous time can only be approximated, and the machine will use
+sampling, and time will (probably) have limited precision. What's interesting
+about this approach is that we could be *as precise as we want with time*, and
+the rotating ball would always have a precise meaning and a smooth animation
+(as smooth as the machine can provide). If we move from a machine that renders
+at 120 FPS instead of the usual 60 Hz, the animation keeps working perfectly
+fine because the actual time is used in the equations, and simply renders more
+precisely.
 
 We can also apply time transformations to signals, for instance, we could delay
 the animation by just doing:
