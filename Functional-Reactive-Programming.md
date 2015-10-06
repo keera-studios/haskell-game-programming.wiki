@@ -143,6 +143,9 @@ in the future)? Should the system hang? Does it even make sense to ask for that?
 to remember all the past? Even those moments when the system was not even being
 examined (in between frames)?
 
-* Functions that do IO in Haskell have IO signatures. While `rotatingBall` has
-a pure meaning for all time (it does not depend on external input),
-`ballAroundMousePos` does.  What are the consequences and possible issues?
+* Functions that do IO in Haskell have IO signatures. From their types, it is
+  clear that they actually depend on (or change) the state of the world. While
+  `rotatingBall` has a pure meaning for all time (it does not depend on external
+  input), `ballAroundMousePos` does.  What are the consequences and possible
+  issues? How are testability, equational reasoning and referential transparency
+  affected?
