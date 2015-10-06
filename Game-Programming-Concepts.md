@@ -11,15 +11,16 @@ by trying to address problems from a purely functional perspective.
 # The big picture
 
 At the beginning, games needs to set up the video configuration, load graphics
-and audio, render some loading screen, present a menu to configure settings and
-games, load levels, communicate with other players and the server, unless there
-is no server, in which case AI should control other players.
+and audio, render some loading screen and then present a menu to configure settings and
+games and load levels.
 
-Games need to
-produce a pleasing visual and auditory effect, simulating realistic physics and
-with perfect synchronisation between images and sounds, wrapping you in a cloud
-that protects you from your daily problems, unless your mum calls you, in which
-case it must let you pause the game, or even save it and resume it later.
+Games need to produce a pleasing visual and auditory effect, simulating
+realistic physics and with perfect synchronisation between images and sounds,
+wrapping you in a cloud that protects you from your daily problems, unless your
+mum calls you, in which case it must let you pause the game, or even save it
+and resume it later.  The game should communicate with other players and a
+server, and possibly use Artificial Intelligence to control some game elements
+and players.
 
 You can play games using different kinds of inputs (mouse, keyboard) on any
 device (console, PC, mobile), and they are expected to work seamlessly and
