@@ -39,18 +39,35 @@ and simulate physics.
 
 ## Game Programming concepts
 
+There are recurrent problems in game development, even between seemingly
+very different games. This section explores concepts and patterns in game
+programming at different levels, from high-level architectural patterns
+to lower-level techniques like parallax scrolling and game saving.
+
 Main article: [[Game Programming Concepts]]
 
-* Architectural patterns: game loops, state machines, timelines.
-* Connecting external systems: views, video and audio, cameras, etc.
-* Physics
-* Robustness: testing and debugging, profiling.
-* Usability features: saving games, preferences.
-* Data Structures
+* [[Architectural patterns]]: game loops, state machines, timelines.
+* [Connecting external systems](Multimedia): views, video and audio, cameras, etc.
+* [[Physics]]
+* [[Robustness]]: testing and debugging, profiling.
+* [Usability features](Usability): saving games, preferences.
+* [[Data Structures]]
 
-* Menus
+See also our list of [[examples]], which uses the ideas listed above to implement
+either small games or specific features.
 
 # Functional Reactive Programming
 
+[[Functional Reactive Programming]] (FRP) is an functional abstraction for
+values that change over time. Values in FRP are defined for the execution of
+the program, and they are called *signals* or *behaviors*. Signals can be
+defined in terms of other signals, making them also change as their dependecies
+are updated.
+
+This approach works well for interactive applications, and we will explore both
+how to express ideas using different FRP flavors and how avoid some of the
+pitfalls.
+
 # Haskell specifics
 
+*To be completed*
