@@ -13,18 +13,22 @@ by trying to address problems from a purely functional perspective.
 At the beginning, games needs to set up the video configuration, load graphics
 and audio, render some loading screen, present a menu to configure settings and
 games, load levels, communicate with other players and the server, unless there
-is no server, in which case AI should control other players. Games need to
+is no server, in which case AI should control other players.
+
+Games need to
 produce a pleasing visual and auditory effect, simulating realistic physics and
 with perfect synchronisation between images and sounds, wrapping you in a cloud
 that protects you from your daily problems, unless your mum calls you, in which
-case it must let you pause the game, or even save it and resume it later. You
-can play games using different kinds of inputs (mouse, keyboard) on any device
-(console, PC, mobile), and they are expected to work seamlessly and perform
-efficiently, without draining your devices battery and letting you download the
-latest season of Breaking Bad in the background. Your games will be featured on
-online listings, open to comments, ratings and discussions, and for every supporter
-and lover you will get a demanding teenager with very low tolerance for failure
-who will rate your app -10 because it did not have realistic particle effects.
+case it must let you pause the game, or even save it and resume it later.
+
+You can play games using different kinds of inputs (mouse, keyboard) on any
+device (console, PC, mobile), and they are expected to work seamlessly and
+perform efficiently, without draining your devices battery and letting you
+download the latest season of Breaking Bad in the background. Your games will
+be featured on online listings, open to comments, ratings and discussions, and
+for every supporter and lover you will get a demanding teenager with very low
+tolerance for failure who will rate your app -10 because it did not have
+realistic particle effects.
 
 As you read the above, you will probably understand that game development is,
 in part, just art, that game success has a component of luck, and that the complexity
