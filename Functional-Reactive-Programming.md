@@ -181,21 +181,24 @@ function that we can always invoke: `time`.
 
 ### Basic types and combinators
 
-* `SF a b` is a function that takes an input signal carrying values of type
-`a` and returns an output signal carrying values of type `b`.
+It's easier to think of signal functions as digital signal processing
+components, that take an input signal and produce an output signal. Some of the
+types and combinators available are:
 
-* `arr` applies a function point-wise, or time-wise, just at every point in time,
-forgetting about history.
+* `SF a b` is the type of functions that take an input signal carrying values
+of type `a` and return an output signal carrying values of type `b`.
+
+* `arr` applies a pure Haskell function point-wise, or time-wise, just at every
+point in time, forgetting about history.
 
 * `(>>>)` pipes signal functions.
 
 * `(&&&)` pipes the same input to two SFs.
 
 ``` haskell
-ballAroundMousePos :: SF (Int, Int) Picture
+ballAroundMousePos :: SF (Double, Double) (Double, Double)
 ballAroundMousePos =
-  (identity &&& pos) >>> arr addPair >>> picAt
- where picAt = arr (translate stillBall)
+  (arr id &&& posAtTime) >>> arr addPair
 
 posAtTime :: SF a (Double, Double)
 posAtTime =
@@ -204,6 +207,8 @@ posAtTime =
 addPair :: Num a => ((a, a), (a, a)) -> (a, a)
 addPair ((x1,y1), (x2, y2)) = (x1 + x2, y1 + y2)
 ```
+
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/ballAroundMousePosFRP.png" />
 
 The difference here is that `mousePos` is not present. The mouse position is
 given as a function input, so it is not necessarily IO. We could have called
