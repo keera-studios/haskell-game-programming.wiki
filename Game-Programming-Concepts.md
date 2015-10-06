@@ -57,9 +57,9 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
   Synchronous and asynchronous game loops, state machines, time transformations
   and pausing, Functional Reactive Programming.
 
-  *Consult this chapter if you want to understand common patterns that appear
-  in nearly every game, where to read about possible solutions and how
-  to create them in a functional way.*
+  > Consult this chapter if you want to understand common patterns that appear
+  > in nearly every game, where to read about possible solutions and how
+  > to create them in a functional way.
 
 <!--  * Game loops.
   * Asynchronicity (communication of different threads running different subcomponents).
@@ -75,10 +75,10 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
   cameras, on-screen Heads-Up Displays, asset management), Audio (background music,
   effects, audio synchronization), Network and AI players.
 
-  *Consult this chapter if you want to learn about how to accommodate rendering in your
-  program, how to implement different rendering techniques, how to transform raw on-screen
-  input into meaningful data, how to produce audio, and how to adapt your game
-  to enable playing over a network and controlling players with AI.*
+  > Consult this chapter if you want to learn about how to accommodate rendering in your
+  > program, how to implement different rendering techniques, how to transform raw on-screen
+  > input into meaningful data, how to produce audio, and how to adapt your game
+  > to enable playing over a network and controlling players with AI.
 
 <!--
   * Visual IO.
@@ -99,24 +99,24 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
 
   Physics and collisions.
 
-  *Consult this chapter if you want to understand more about the different ways
-  of implementing physics, detecting collisions, the potential lacks of each
-  way of implementing it and the possible performance cost.*
+  > Consult this chapter if you want to understand more about the different ways
+  > of implementing physics, detecting collisions, the potential lacks of each
+  > way of implementing it and the possible performance cost.
 
 * Robustness.
 
   Error handling, testing.
 
-  *Consult this chapter if you want to understand how to produce meaning errors
-  while the game is running, how to collect that data to process it later, and
-  how to debug games.*
+  > Consult this chapter if you want to understand how to produce meaning errors
+  > while the game is running, how to collect that data to process it later, and
+  > how to debug games.
 
 * Usability.
 
   Saving or interrupting the game, Preferences, Reconfigurable input devices.
 
-  *Consult this chapter if you want to understand how to add common usability
-  features, like saving and restarting, preferences, etc.*
+  > Consult this chapter if you want to understand how to add common usability
+  > features, like saving and restarting, preferences, etc.
 
 # Architectural patterns
 
