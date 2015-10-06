@@ -58,7 +58,7 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
   and pausing, Functional Reactive Programming.
 
   *Consult this chapter if you want to understand common patterns that appear
-  in every nearly every game, where to read about possible solutions and how
+  in nearly every game, where to read about possible solutions and how
   to create them in a functional way.*
 
 <!--  * Game loops.
