@@ -85,64 +85,6 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
 
 # Architectural patterns
 
-## State machine
-
-During gameplay, your game transitions over several states. At the beginning,
-it will probably show a *loading* splash screen to let users know there should
-be a delay while assets are being loaded. Then it might show a menu and let
-users select and configure devices, quality and game settings select a level
-and start playing.
-
-During gameplay, your game can be loading a level, playing, paused, showing
-won/game over screens, showing a menu (save, quit, etc.) or depending on the
-kind of game, waiting for you or other players, to make a move.  It is easy to
-see then that your game is, in some respect, a *state machine*.
-
-Simple state machines can be described by a diagram of states (circles) with
-directed links between them (arrows). Arrows can be labeled with inputs, or the
-events that would make the machine transition from one state to the next.  An
-arrow from a state x to a state y labeled '0' could be interpreted as "if the
-user enters '0' while in state 'x', the game can/will transition to state 'y'".
-The initial state can be marked with an arrow pointing towards it, and final
-states are often circled twice.
-
-:star: **Representation**
-
-> There are other ways of representing state machines. The machine's output
-> can also be included in the diagram. See REFERENCES for alternative
-> representations and a description of other areas that use this abstraction.
-
-Apart from the idea that your game switches from one state to the next,
-it is important to understand that both the input and the output may be
-completely different between one state and another.
-
-Consider, for example, a menu. An abstract description of the possible
-input actions (without depending on any specific input device or keyboard
-layout) might be termed 'up', 'down', 'activate', 'back' and so forth.
-During another game stage, your game might need continuous information
-from the accelerometers of a wiimote.
-
-While it is possible to use the part of the complete input that each part of
-the program is interested in, it pays to create a first layer of filtering that
-transforms the raw input into a more declarative description based on the
-context of the program.
-
-The same is true about the output: it is best to structure each state's
-processing function so that the output is a declarative description of
-that particular state. For instance, while in the menu state, we could
-create a type to represent the possible input, one to represent the
-state while in the menu, and create one function that processes
-new input to produce an ever changing state.
-
-:star: **Change**
-
-> Such a function would need to have access to the current state to produce the
-> new one. Different abstractions that address this are monads, arrows,
-> continuations, stream processors, functional reactive programming and
-> explicit state passing. We will explore some of them later (NEEDS REFERENCE).
-
-PLACE FOR AN EXAMPLE WITHOUT FRP, ONE WITH FRP.
-
 # The game loop
 
 Games are interactive visualizations and, as such, they need to process user
@@ -248,6 +190,65 @@ Therefore, an architecture based on polling may not adapt well to devices
 that should not or can not be polled regularly.
 
 NOTE: Introduce async structure or point to chapter on async games.
+
+## State machine
+
+During gameplay, your game transitions over several states. At the beginning,
+it will probably show a *loading* splash screen to let users know there should
+be a delay while assets are being loaded. Then it might show a menu and let
+users select and configure devices, quality and game settings select a level
+and start playing.
+
+During gameplay, your game can be loading a level, playing, paused, showing
+won/game over screens, showing a menu (save, quit, etc.) or depending on the
+kind of game, waiting for you or other players, to make a move.  It is easy to
+see then that your game is, in some respect, a *state machine*.
+
+Simple state machines can be described by a diagram of states (circles) with
+directed links between them (arrows). Arrows can be labeled with inputs, or the
+events that would make the machine transition from one state to the next.  An
+arrow from a state x to a state y labeled '0' could be interpreted as "if the
+user enters '0' while in state 'x', the game can/will transition to state 'y'".
+The initial state can be marked with an arrow pointing towards it, and final
+states are often circled twice.
+
+:star: **Representation**
+
+> There are other ways of representing state machines. The machine's output
+> can also be included in the diagram. See REFERENCES for alternative
+> representations and a description of other areas that use this abstraction.
+
+Apart from the idea that your game switches from one state to the next,
+it is important to understand that both the input and the output may be
+completely different between one state and another.
+
+Consider, for example, a menu. An abstract description of the possible
+input actions (without depending on any specific input device or keyboard
+layout) might be termed 'up', 'down', 'activate', 'back' and so forth.
+During another game stage, your game might need continuous information
+from the accelerometers of a wiimote.
+
+While it is possible to use the part of the complete input that each part of
+the program is interested in, it pays to create a first layer of filtering that
+transforms the raw input into a more declarative description based on the
+context of the program.
+
+The same is true about the output: it is best to structure each state's
+processing function so that the output is a declarative description of
+that particular state. For instance, while in the menu state, we could
+create a type to represent the possible input, one to represent the
+state while in the menu, and create one function that processes
+new input to produce an ever changing state.
+
+:star: **Change**
+
+> Such a function would need to have access to the current state to produce the
+> new one. Different abstractions that address this are monads, arrows,
+> continuations, stream processors, functional reactive programming and
+> explicit state passing. We will explore some of them later (NEEDS REFERENCE).
+
+PLACE FOR AN EXAMPLE WITHOUT FRP, ONE WITH FRP.
+
 
 # Views
 

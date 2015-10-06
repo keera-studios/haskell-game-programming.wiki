@@ -271,9 +271,9 @@ proportional to the IR source's size and colors that reflect their validity.
 
 ## Reflecting and adjusting the input data
 
-If you've tried the example above, you'll know well enough that the source
-is reflected: when you move right, the leds move left. That's because you
-are painting the image as seen by the camera.
+If you've tried the example above, you'll know the image is reflected: when you
+move right, the leds move left. That's because you are painting the image as
+seen by the camera.
 
 To use the wiimote as a game controller, you need to know what the user
 is pointing towards. There is a more general way of approaching this
