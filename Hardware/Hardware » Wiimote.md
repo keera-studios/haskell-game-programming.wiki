@@ -22,10 +22,12 @@ a fire button; see image below) and more precise accelerometers.
 
 > People have been doing all kinds of hacks with wiimotes, including [low-cost
 > whiteboards, touch screens, head-tracking and 3D
-> screens](https://www.youtube.com/watch?v=QgKCrGvShZs), slide presenters,
+> screens](https://www.youtube.com/watch?v=QgKCrGvShZs){:target="_blank"}, slide presenters,
 > connecting them to Android/iPhones, and [extremely amazing
-> games](https://www.youtube.com/watch?v=Bhte58Fqw0A). Head over to youtube (in
-> a new tab) for a few ideas for your next wiimote project.
+> games](https://www.youtube.com/watch?v=Bhte58Fqw0A){:target="_blank"}. Head
+> over to
+> [youtube](https://www.youtube.com/results?search_query=cool+wiimote+projects){:target="_blank"}
+> for a few ideas for your next wiimote project.
 
 On Linux, the library CWiid provides comprehensive support for many Wii
 devices[<sup>**1**</sup>](#footnotes).
