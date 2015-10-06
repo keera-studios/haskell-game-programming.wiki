@@ -10,6 +10,8 @@ Concepts in your program, such as the text of a widget, or the lives the player
 has left, change as the program moves forward. This is true, in general, for
 any part of your program that represents a changing state.
 
+![](images/OldFaithful-2.png)
+
 FRP is an abstraction to describe these changing values in terms of other
 changing values, so that all get updated when any of them is.
 
