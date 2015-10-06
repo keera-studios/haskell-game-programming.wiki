@@ -146,6 +146,6 @@ examined (in between frames)?
 * Functions that do IO in Haskell have IO signatures. From their types, it is
   clear that they actually depend on (or change) the state of the world. While
   `rotatingBall` has a pure meaning for all time (it does not depend on external
-  input), `ballAroundMousePos` does.  What are the consequences and possible
-  issues? How are testability, equational reasoning and referential transparency
-  affected?
+  input), `ballAroundMousePos` does, but both have the same type.  What are the
+  consequences and possible issues? How are testability, equational reasoning and
+  referential transparency affected?
