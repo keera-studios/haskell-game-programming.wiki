@@ -53,14 +53,34 @@ the classification does not necessarily indicate how we classify the solutions (
 instance, a solution could use a temporal abstraction to drive *rendering*).
 
 * Architectural patterns for increased abstraction, scalability and/or performance.
-  * Game loops.
+
+  Synchronous and asynchronous game loops, state machines, time transformations
+  and pausing, Functional Reactive Programming.
+
+  *Consult this chapter if you want to understand common patterns that appear
+  in every nearly every game, where to read about possible solutions and how
+  to create them in a functional way.*
+
+<!--  * Game loops.
   * Asynchronicity (communication of different threads running different subcomponents).
   * Time transformations and alterations: pausing.
   * Functional Reactive Programming.
   * State machines.
     * Menus (configuring preferences, jumping to specific parts of the game,
     resuming the game).
-* End points and IO.
+-->
+* Multimedia, end points and IO.
+
+  Visual IO (rendering, animations, z-axis, 2.5 and 3D, scrolling, parallax scrolling,
+  cameras, on-screen Heads-Up Displays, asset management), Audio (background music,
+  effects, audio synchronization), Network and AI players.
+
+  *Consult this chapter if you want to learn about how to accommodate rendering in your
+  program, how to implement different rendering techniques, how to transform raw on-screen
+  input into meaningful data, how to produce audio, and how to adapt your game
+  to enable playing over a network and controlling players with AI.*
+
+<!--
   * Visual IO.
     * Rendering.
       * PSEUDO-STARTED Animations.
@@ -73,15 +93,30 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
   * Audio (background music, sound effects, audio synchronisation).
   * Network communication.
   * AI.
-* Robustness.
-  * Error handling (reporting useful information while keeping the game running).
-  * Testing.
-* Usability.
-  * Saving or interrupting the game.
-  * Preferences.
+-->
+
 * Physics.
-  * Physics and collisions (simulating a realistic world).
-  * Reconfigurable input devices.
+
+  Physics and collisions.
+
+  *Consult this chapter if you want to understand more about the different ways
+  of implementing physics, detecting collisions, the potential lacks of each
+  way of implementing it and the possible performance cost.*
+
+* Robustness.
+
+  Error handling, testing.
+
+  *Consult this chapter if you want to understand how to produce meaning errors
+  while the game is running, how to collect that data to process it later, and
+  how to debug games.*
+
+* Usability.
+
+  Saving or interrupting the game, Preferences, Reconfigurable input devices.
+
+  *Consult this chapter if you want to understand how to add common usability
+  features, like saving and restarting, preferences, etc.*
 
 # Architectural patterns
 
