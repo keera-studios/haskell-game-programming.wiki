@@ -42,7 +42,7 @@ are very high. And if this is your reaction, honestly, I don't blame you:
 To attack this problem we need to divide it into subproblems and address each
 one independently. In some cases the solution will be a library that we can
 import from every project. In other cases, it will be a template that we need
-to integrate with out code and adapt.  Finally, some solutions will not be
+to integrate in our code and adapt.  Finally, some solutions will not be
 coded as templates, but rather as patterns or guidelines, and used by many
 existing modules and definitions in our code. In general we will provide a
 pattern that captures the core idea and a default implementation that
