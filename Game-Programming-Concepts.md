@@ -23,7 +23,7 @@ case it must let you pause the game, or even save it and resume it later.
 
 You can play games using different kinds of inputs (mouse, keyboard) on any
 device (console, PC, mobile), and they are expected to work seamlessly and
-perform efficiently, without draining your devices battery and letting you
+perform efficiently, without draining your device's battery and letting you
 download the latest season of Breaking Bad in the background. Your games will
 be featured on online listings, open to comments, ratings and discussions, and
 for every supporter and lover you will get a demanding teenager with very low
