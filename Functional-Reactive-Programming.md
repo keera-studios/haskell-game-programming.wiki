@@ -93,3 +93,9 @@ slowRotatingBall time = rotatingBall (time / 2)
 
 Time transformations. You can see here that not only are we transforming time,
 we are also using a signal to create another signal.
+
+:green_book: **Vocabulary**
+
+> Some FRP papers call these changing values *Behaviors*, and they also
+> talk about events. Do not despair, we will get to that. In the current text
+> you can think of Signals as equivalent to Behaviors.
