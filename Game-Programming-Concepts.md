@@ -153,7 +153,7 @@ command line invocations, is to repeatedly detect the input, process it (based
 on the program's state at the time), present the output after that. This
 results in a sense-process-render loop often called the *game loop*.
 
-:star: *Past, present and future*
+:star: **Past, present and future**
 
 > Game loops have been used for many years, and they continue to be
 > used to this day. See, for example, REFERENCE and REFERENCE for
