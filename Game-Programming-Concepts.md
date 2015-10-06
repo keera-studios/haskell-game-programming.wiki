@@ -159,9 +159,9 @@ declarativeness, parallelism, testing).
 > a specific number of FPS.
 
 This continuous game loop architecture is not without caveats, and is nowadays
-only used in very simple games with low performance demands. The main reason is
-that all the functions are synchronized: we sense **once**, we progress (logic
-and physics) **once**, we render **once**, and repeat.
+only used for testing or in very simple games with low performance demands. The
+main reason is that all the functions are synchronized: we sense **once**, we
+progress (logic and physics) **once**, we render **once**, and repeat.
 
 Current screens render at 60 frames per second, while some physics simulations
 need to be executed at about 100 frames per second to look realistic, and some
