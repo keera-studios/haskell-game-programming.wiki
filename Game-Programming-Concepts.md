@@ -39,16 +39,14 @@ are very high. And if this is your reaction, honestly, I don't blame you:
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/fuckthisshit.jpg">
 </p>
 
-To attack this problem we need to divide it into subproblems, and try to
-address each one independently. In some cases we will come up with a solution
-that we can just embed in a library and import from every project. In other
-cases, our solution will be a template that we need to copy over, adapt and
-compile with the rest of the program. Finally, some solutions will not be coded
-as templates, but rather as patterns, and they will need to be used from other
-existing modules and definitions in our code. In many cases, we will provide
-a general pattern, and a default implementation that works well in many cases
-and you can import, adapt or build upon.
-
+To attack this problem we need to divide it into subproblems and address each
+one independently. In some cases the solution will be a library that we can
+import from every project. In other cases, it will be a template that we need
+to integrate with out code and adapt.  Finally, some solutions will not be
+coded as templates, but rather as patterns or guidelines, and used by many
+existing modules and definitions in our code. In general we will provide a
+general pattern that captures the core idea and a default implementation that
+works well in many cases.
 
 Most games need to address many of the following concerns:
 * Asset management (locating assets, loading them, using them, freeing them,
