@@ -119,8 +119,3 @@ We are going to divide the problems above in the following sections:
   <!-- Consult this chapter if you want to understand how to add common usability
   > features, like saving and restarting, preferences, etc. -->
 
-
-
-# References
-
-1. Keera Hails http://github.com/keerastudios/keera-hails

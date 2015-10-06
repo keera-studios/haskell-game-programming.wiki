@@ -240,3 +240,6 @@ a mapping from continuous time to discrete time.
 
 ### Handling input during transitions
 
+# References
+
+1. Keera Hails http://github.com/keerastudios/keera-hails
