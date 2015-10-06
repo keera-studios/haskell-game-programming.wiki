@@ -93,8 +93,10 @@ slowRotatingBall :: Signal Picture
 slowRotatingBall time = rotatingBall (time / 2)
 ```
 
-Time transformations. You can see here that not only are we transforming time,
-we are also using a signal to create another signal.
+Definitions like this one show that we can go backwards and forwards in time,
+to roll time back, and rerun a specific part of the simulation slower and with
+more precision.  Not only are we transforming time here, but we are also using
+a signal to create another signal.
 
 :green_book: **Vocabulary**
 
