@@ -36,12 +36,14 @@ There are two ideas captured in FRP:
 
 # It's all about time
 
-FRP addresses the concerns above by introducing the idea of time. A value
-that changes over time is a value that depends on time. A value that depends
-on the past, depends on the other values (or itself) at previous times.
-We call these changing values Signals:
+FRP addresses the concerns above by introducing the time. A value that changes
+over time is a value that *depends* on time. A value that depends on the past
+depends on other values (or itself) at previous times.  We call these
+changing values **Signals**:
 
+```
 Signal a = Time -> a
+```
 
 That is the basis of FRP. All the ideas, problems, optimisations, quirks, and
 papers work on variations of that idea, on giving them precise meaning under
