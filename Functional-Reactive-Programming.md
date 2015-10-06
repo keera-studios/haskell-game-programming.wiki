@@ -11,7 +11,7 @@ has left, change as the program moves forward. This is true, in general, for
 any part of your program that represents a changing state.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/OldFaithful-2.png" />
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/openofficecalc.png" />
 </p>
 
 FRP is an abstraction to describe these changing values in terms of other
