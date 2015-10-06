@@ -1,18 +1,49 @@
-In the first chapters we explored the low-level libraries used
-to create multimedia and interact with hardware.
+In the first chapters we used low-level libraries to create multimedia and
+interact with hardware.
 
 In the following chapters we are going to explore higher-level concepts of game
-programming. These will be patterns and solutions applied to common problems
-found in games.
+programming: patterns and solutions applied to frequently in game programming.
 
-Most of the ideas we will explore are common in game programming and you can
-find more about them in standard literature. The solutions, however, will
-sometimes be different. Also, some situations will be very specific to
-functional languages and to Haskell, and we will visit additional constrations
-due to purity and how to circumvent them.
+Many ideas presented here come from imperative game programming and you
+can find more about them in standard literature. Others will be motivated
+by trying to address problems from a purely functional perspective.
 
 # The big picture
 
+At the beginning, games needs to set up the video configuration, load graphics
+and audio, render some loading screen, present a menu to configure settings and
+games, load levels, communicate with other players and the server, unless there
+is no server, in which case AI should control other players. Games need to
+produce a pleasing visual and auditory effect, simulating realistic physics and
+with perfect synchronisation between images and sounds, wrapping you in a cloud
+that protects you from your daily problems, unless your mum calls you, in which
+case it must let you pause the game, or even save it and resume it later. You
+can play games using different kinds of inputs (mouse, keyboard) on any device
+(console, PC, mobile), and they are expected to work seamlessly and perform
+efficiently, without draining your devices battery and letting you download the
+latest season of Breaking Bad in the background. Your games will be featured on
+online listings, open to comments, ratings and discussions, and for every supporter
+and lover you will get a demanding teenager with very low tolerance for failure
+who will rate your app -10 because it did not have realistic particle effects.
+
+As you read the above, you will probably understand that game development is,
+in part, just art, that game success has a component of luck, and that the complexity
+of the problem, the expectations and the level of testing and robustness required
+are very high. And if this is your reaction, honestly, I don't blame you:
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/fuckthisshit.jpg">
+</p>
+
+To attack this problem we need to divide it into subproblems, and try to
+address each one independently. In some cases we will come up with a solution
+that we can just embed in a library and import from every project. In other
+cases, our solution will be a template that we need to copy over, adapt and
+compile with the rest of the program. Finally, some solutions will not be coded
+as templates, but rather as patterns, and they will need to be used from other
+existing modules and definitions in our code. In many cases, we will provide
+a general pattern, and a default implementation that works well in many cases
+and you can import, adapt or build upon.
 
 
 Most games need to address many of the following concerns:
