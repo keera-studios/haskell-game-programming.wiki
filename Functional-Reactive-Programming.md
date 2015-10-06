@@ -83,42 +83,13 @@ smooth, continuous animation. If we move from a machine that renders at 120 FPS
 instead of the usual 60 Hz, the animation keeps working perfectly fine because
 the actual time is used in the equations.
 
-FRP is applied, in practice, as follows:
+We can also apply time transformations to signals, for instance, we could delay
+the animation by just doing:
 
-* Values that change over time are called *Signals*. Signals can be defined
-  in terms of other signals, by applying functions. A signal can be evaluated
-  at any particular time, and it exists for all time.
+``` haskell
+slowRotatingBall :: Signal Picture
+slowRotatingBall time = rotatingBall (time / 2)
+```
 
-* The user's input is also a signal. Anything signal that depends on it has
-  the potential to change as input progresses.
-
-* The system's output is also a signal. Depending on the application, it can
-  be a changing image (video), a changing frequency (sound), etc.
-
-Games and interactive software are programs that produce a continuous output,
-sometimes even without any input from the user, as opposed to non-interactive
-command line programs, which read input, process it, produce one
-output, and finish.
-
-The are three ideas enclosed in previous sentence:
-* Some software produces more than one output.
-* The output at a time does not need to depend on the input at that time: it can
-depent on previous input, and there may not be any input at all.
-* The output can be produced at any point in time: it may be produced continuously
-(or as much as we can approximate continuity with a computer), or in discrete
-chunks.
-
-# You could have invented FRP
-
-FRP addresses the issues above in a very straightforward manner:
-
-* The first one, by producing several outputs. This can be done by producing
-a lazy list of outputs, for instance, although there are other techniques.
-
-* The second one, by providing a stream of optional inputs. This can be
-done by providing a list of optional inputs (`Maybe`), although again, there are
-other techniques.
-
-* 
-Addressing the first problem can be done by producing 
-
+Time transformations. You can see here that not only are we transforming time,
+we are also using a signal to create another signal.
