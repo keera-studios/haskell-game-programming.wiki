@@ -133,7 +133,7 @@ ballAroundMousePos time = translate stillBall (x,y)
 
 PLACE FOR AN IMAGE
 
-Now, the above approach is all good, but there are a few potential problems with it
+Now, the above approach is all good, but it leaves a few open questions
 (it's ok if you haven't thought about them, we forgive you):
 
 * What happens if you ask for the mouse position 10 years in the future (or any time
