@@ -216,6 +216,36 @@ the function `ballAroundPos`. There is no reference to the external world in
 that implementation, and it could by used to move a ball around any signal that
 contains a position.
 
+Signal Functions can also be described using Arrow notation, as the following
+example depicts, which also renders simpler code in this case:
+
+``` haskell
+ballAroundMousePos :: SF (Double, Double) (Double, Double)
+ballAroundMousePos = proc (centerX, centerY) -> do
+  t <- time -< () -- to get the time we need to pass an input value
+                  -- of any kind
+
+  -- Displacement
+  let dx = rotationRadius * cos t
+      dy = rotationRadius * sin t
+
+  returnA -< (centerX + dx, centerY + dy)
+```
+
+The way to understant the above code is:
+
+* Given an input signal, that carries a value, which is a tuple, whose components
+at any given time we call `centerX` and `centerY`,
+
+* and given a signal, whose value at any time we call `t`, which will always
+hold the current time
+
+* let `dx` be defined by the formula `rotationRadius * cos t`, and similarly
+for `dy`
+
+* the output signal will always carry a tuple, whose components are
+  `centerX + dx` and `centerY + dy`.
+
 To execute this and connect it to the outisde world we need to gather an actual
 (mouse) position. We are also going to delay all rendering to outside the system,
 and simply produce a position where the ball should be. Let's look at a complete
@@ -256,7 +286,7 @@ main = do
          (\_ circlePos -> render circlePos)
 
          -- Actual transformation
-         aroundPos
+         ballAroundMousePos
 
 render :: (Int, Int) -> IO ()
 render (x, y) = do
@@ -321,7 +351,7 @@ And apply it to the previous animation seamlessly:
          ...
 
          -- Actual transformation
-         (aroundPos >>> arr (zoomAt (512, 384) 2))
+         (ballAroundMousePos >>> arr (zoomAt (512, 384) 2))
 ```
 
 PLACE FOR AN IMAGE
@@ -349,7 +379,7 @@ We can also very easily slow things down:
          ...
 
          -- Actual transformation
-         aroundPos
+         ballAroundMousePos
 
 getWiimoteButtonA :: CWiidCWiid -> IO Bool
 getWiimoteButtonA wiimote = do
