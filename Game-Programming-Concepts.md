@@ -2,7 +2,7 @@ In the first chapters we used low-level libraries to create multimedia and
 interact with hardware.
 
 In the following chapters we are going to explore higher-level concepts of game
-programming: patterns and solutions applied to frequently in game programming.
+programming: patterns and solutions applied frequently in game programming.
 
 Many ideas presented here come from imperative game programming and you
 can find more about them in standard literature. Others will be motivated
