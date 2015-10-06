@@ -52,16 +52,17 @@ We are going to divide the problems above in the following sections. Note that
 the classification does not necessarily indicate how we classify the solutions (for
 instance, a solution could use a temporal abstraction to drive *rendering*).
 
-* Architectural patterns for increased abstraction, scalability and/or performance
+* Architectural patterns for increased abstraction, scalability and/or performance.
+  * Game loops.
   * Asynchronicity (communication of different threads running different subcomponents).
-  * Time transformations and alterations: pausing
-  * Functional Reactive Programming
-  * State machines
+  * Time transformations and alterations: pausing.
+  * Functional Reactive Programming.
+  * State machines.
     * Menus (configuring preferences, jumping to specific parts of the game,
     resuming the game).
-* End points and IO
-  * Visual IO
-    * Rendering
+* End points and IO.
+  * Visual IO.
+    * Rendering.
       * PSEUDO-STARTED Animations.
       * STARTED Z-axis (in 2.5, parallax or 3D).
     * STARTED Cameras (projections, interaction).
@@ -72,14 +73,14 @@ instance, a solution could use a temporal abstraction to drive *rendering*).
   * Audio (background music, sound effects, audio synchronisation).
   * Network communication.
   * AI.
-* Robustness
+* Robustness.
   * Error handling (reporting useful information while keeping the game running).
   * Testing.
-* Usability
+* Usability.
   * Saving or interrupting the game.
   * Preferences.
-* Physics
-  * Physics and collisions (simulating a realistic world)
+* Physics.
+  * Physics and collisions (simulating a realistic world).
   * Reconfigurable input devices.
 
 # Architectural patterns
