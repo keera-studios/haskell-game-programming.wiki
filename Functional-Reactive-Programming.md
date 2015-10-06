@@ -45,8 +45,8 @@ your computer, at any point in time, a still image is rendered on the screen.
 To create an animation (as we do in games) we can just provide different
 pictures at different times.
 
-<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion.jpg" />
-<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion-anim.gif" />
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion.jpg" width="240" />
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion-anim.gif" width="240" />
 
 For instance, a ball moving around the screen could be produced by rendering
 the still picture of a ball at a different position every time. The position
