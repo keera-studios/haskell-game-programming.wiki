@@ -82,12 +82,14 @@ For instance, a ball moving around the screen could be produced by rendering
 the still picture of a ball at a different position every time. The position
 **could** depend on the time:
 ``` haskell
-rotatingBall :: Signal Picture
+rotatingBall :: Time -> Picture
 rotatingBall time = translate stillBall (x,y)
  where x = centerX + rotationRadius * cos time
        y = centerY + rotationRadius * sin time
        -- Config settings
        rotationRadius = ... -- pixels
+       stillBall      = ... -- picture of a ball
+       translate      = ... -- picture function
 ```
 
 Sure, continuous time can only be approximated, and the machine will use
