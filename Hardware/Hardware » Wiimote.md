@@ -21,7 +21,7 @@ a fire button; see image below) and more precise accelerometers.
 :star: **Cool stuff!**
 
 > People have been doing all kinds of hacks with wiimotes, including
-> <a href="(https://www.youtube.com/watch?v=QgKCrGvShZs" target="_blank">low-cost
+> <a href="https://www.youtube.com/watch?v=QgKCrGvShZs" target="_blank">low-cost
 > whiteboards, touch screens, head-tracking and 3D screens</a>, slide presenters,
 > connecting them to Android/iPhones, and
 > <a href="https://www.youtube.com/watch?v=Bhte58Fqw0A"
