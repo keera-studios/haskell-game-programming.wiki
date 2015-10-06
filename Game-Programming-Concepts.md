@@ -45,7 +45,7 @@ import from every project. In other cases, it will be a template that we need
 to integrate with out code and adapt.  Finally, some solutions will not be
 coded as templates, but rather as patterns or guidelines, and used by many
 existing modules and definitions in our code. In general we will provide a
-general pattern that captures the core idea and a default implementation that
+pattern that captures the core idea and a default implementation that
 works well in many cases.
 
 Most games need to address many of the following concerns:
