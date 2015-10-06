@@ -10,7 +10,9 @@ Concepts in your program, such as the text of a widget, or the lives the player
 has left, change as the program moves forward. This is true, in general, for
 any part of your program that represents a changing state.
 
-![](images/OldFaithful-2.png)
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/OldFaithful-2.png" />
+</p>
 
 FRP is an abstraction to describe these changing values in terms of other
 changing values, so that all get updated when any of them is.
@@ -58,6 +60,7 @@ To create an animation (as we do in games) we can just provide different
 pictures at different times.
 
 <p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion.jpg" width="240" />
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion.jpg" width="240" />
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion-anim.gif" width="240" />
 <br />
