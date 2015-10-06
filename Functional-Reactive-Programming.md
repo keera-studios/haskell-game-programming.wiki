@@ -140,12 +140,13 @@ PLACE FOR AN IMAGE
 Now, the above approach is all good, but it leaves a few open questions
 (it's ok if you haven't thought about them, we forgive you):
 
-* What happens if you ask for the mouse position 10 years in the future (or any time
-in the future)? Should the system hang? Does it even make sense to ask for that?
+* What happens if you ask for the mouse position 10 years in the future (or any
+  time in the future)? Should the system hang while it waits? Does it even make sense
+  to ask for that?
 
 * What happens if you ask for the mouse position 10 years in the past? Does it need
-to remember all the past? Even those moments when the system was not even being
-examined (in between frames)?
+  to remember all the past? Even those moments when the system was not even being
+  examined (in between frames)?
 
 * Functions that do IO in Haskell have IO signatures. From their types, it is
   clear that they actually depend on (or change) the state of the world. While
@@ -153,3 +154,215 @@ examined (in between frames)?
   input), `ballAroundMousePos` does, but both have the same type.  What are the
   consequences and possible issues? How are testability, equational reasoning and
   referential transparency affected?
+
+The first problem hits to **causality**, the second to **bounded memory** and the third
+one to **pure functions**.
+
+## Signal functions
+
+To address the previous concerns, we are going to move our reasoning one level
+up, from signals to functions that transform signals, and we will also introduce
+the following changes.
+
+* Input signals will now become function inputs. All signal functions will be
+*pure*, and we will have to explicitly connect these signal functions to the
+outside world.
+
+* Signals themselves will now be black boxes for us: we will be given
+combinators to create them and combine them, but we will have no ability to
+poll them at specific times. Time will always move towards the future.
+
+* Signal function combinators will ensure that not too much history is kept:
+most combinators will retain no history, and some will give us the ability to hold
+the current state for the future.
+
+* We will still have access to the total running time in a global signal
+function that we can always invoke: `time`.
+
+### Basic types and combinators
+
+* `SF a b` is a function that takes an input signal carrying values of type
+`a` and returns an output signal carrying values of type `b`.
+
+* `arr` applies a function point-wise, or time-wise, just at every point in time,
+forgetting about history.
+
+* `(>>>)` pipes signal functions.
+
+* `(&&&)` pipes the same input to two SFs.
+
+``` haskell
+ballAroundMousePos :: SF (Int, Int) Picture
+ballAroundMousePos =
+  (identity &&& pos) >>> arr addPair >>> picAt
+ where picAt = arr (translate stillBall)
+
+posAtTime :: SF a (Double, Double)
+posAtTime =
+  time >>> arr (\t -> (rotationRadius * cos t, rotationRadius * sin t))
+
+addPair :: Num a => ((a, a), (a, a)) -> (a, a)
+addPair ((x1,y1), (x2, y2)) = (x1 + x2, y1 + y2)
+```
+
+The difference here is that `mousePos` is not present. The mouse position is
+given as a function input, so it is not necessarily IO. We could have called
+the function `ballAroundPos`. There is no reference to the external world in
+that implementation, and it could by used to move a ball around any signal that
+contains a position.
+
+To execute this and connect it to the outisde world we need to gather an actual
+(mouse) position. We are also going to delay all rendering to outside the system,
+and simply produce a position where the ball should be. Let's look at a complete
+example that draws a circle around the wiimote "cursor".
+
+``` haskell
+main = do
+  -- Initialise output
+  SDL.init [InitVideo]
+  SDL.setVideoMode width height 32 [SWSurface]
+
+  -- Initialise clock
+  curTime <- SDL.getTicks
+  timer <- newIORef curTime
+
+  -- Initialise input
+  putStrLn "Initializing WiiMote. Please press 1+2 to connect."
+  wm <- cwiidOpen
+  case wm of
+    Nothing      -> putStrLn "Could not connect" -- exit
+    Just wiimote -> do 
+      putStrLn "Connected"
+      -- Enable different sensors (15 = 1 + 2 + 4 + 8):
+      -- 1 for status, 2 for buttons, 4 for accelerometers, and 8 for IR.
+      cwiidSetRptMode wiimote 15
+
+
+      -- FRP system
+      Yampa.reactimate
+
+         -- Connection to inputs
+         (getIRCenterPos wiimote)
+         (do dt <- getTimePassed timer
+             pos <- getIRCenterPos wiimote
+             return (Just (dt, pos)))
+
+         -- Connection to outputs
+         (\_ circlePos -> render circlePos)
+
+         -- Actual transformation
+         aroundPos
+
+render :: (Int, Int) -> IO ()
+render (x, y) = do
+   screen <- getVideoSurface
+   let format = surfaceGetPixelFormat screen
+   white <- mapRGB format 255 255 255
+   fillRect screen Nothing white
+
+   filledCircle screen (fromIntegral x) (fromIntegral y) 30 (Pixel 0xFF0000FF)
+
+   SDL.flip screen
+```
+
+## Other useful time transformations
+
+This approach enables writing time transformations that we know are safe to use
+given certain assumptions and separate their time-dependence. For instance, a
+useful transformation would be to add all the values that come in, multiplied
+by the time that has passed. This would result in a relatively simple
+approximation of the integral (which, in the limit, if we sampled infinitely
+fast, would be the actual integral).
+
+We could then simulate physical processes very easily:
+
+```haskell
+integral :: SF Double Double
+integral = ...
+
+fallingBall :: SF a (Int, Int)
+fallingBall = constant 9.8 >>> integral >>> arr (\y -> (512, y))
+```
+
+This falling ball now, as we can see, does not really depend on the nature
+of the input: the acceleration (9.8) is integrated, and that is used as
+the `y` coordinate to represent a location on the screen. Substitute
+`aroundPos` for `fallingBall` and you will see the following.
+
+:star: No tool can do all
+
+> Thinking in signal functions is, at least at first, very different from
+> thinking in signals or just monadic FP. Personally, I do not advocate writing
+> every part of every interactive program in FRP: it has a place, and it can be
+> combined with other reactive libraries, with pure stateless functional
+> programming, and with monadic IO.
+
+Basic animations can indeed be very easy to describe and manipulate now. For
+instance, we can describe a function that zooms into a point by a factor
+as:
+
+```haskell
+zoomAt :: (Double, Double) -> Double -> (Double, Double) -> (Double, Double)
+zoomAt (centerX, centerY) factor (x, y) =
+  (centerX + (x - centerX) * factor, centerY + (y - centery) * factor)
+```
+
+And apply it to the previous animation seamlessly:
+``` haskell
+      -- FRP system
+      Yampa.reactimate
+
+         -- Input and output
+         ...
+
+         -- Actual transformation
+         (aroundPos >>> arr (zoomAt (512, 384) 2))
+```
+
+PLACE FOR AN IMAGE
+
+We can also very easily slow things down:
+``` haskell
+      -- FRP system
+      Yampa.reactimate
+
+         -- Input
+         (getIRCenterPos wiimote)
+         (do dt       <- getTimePassed timer
+             pos      <- getIRCenterPos wiimote
+
+             -- Adjust time
+             slow     <- getWiimoteButtonA wiimote
+             verySlow <- getWiimoteButtonB wiimote
+             let dt' = ifM | verySlow  -> dt / 10
+                           | slow      -> dt / 2
+                           | otherwise -> dt
+
+             return (Just (dt', pos)))
+
+         -- Output
+         ...
+
+         -- Actual transformation
+         aroundPos
+
+getWiimoteButtonA :: CWiidCWiid -> IO Bool
+getWiimoteButtonA wiimote = do
+  allButtons <- cwiidGetBtnState wiimote
+  return (cwiidIsBtnPushed allButtons cwiidBtnA)
+
+getWiimoteButtonB :: CWiidCWiid -> IO Bool
+getWiimoteButtonB  wiimote = ...
+```
+
+And, as you can see, our animation slows down, as driven by
+the external global clock.
+
+:star: Extending Yampa
+
+> This code is based on the FRP implementation Yampa. In our games, we often
+> extend Yampa to include new combinators. New extensions have to be written
+> with care, to maintain *causality* and limit possible *memory leaks*.  Feel
+> free to do the same: if Yampa does not suit you completely, extend it.  If
+> the extension could be useful for others, send a bug report or a pull request
+> via the github page.
