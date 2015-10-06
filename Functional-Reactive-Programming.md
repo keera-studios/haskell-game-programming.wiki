@@ -140,7 +140,8 @@ Now, the above approach is all good, but there are a few potential problems with
 in the future)? Should the system hang? Does it even make sense to ask for that?
 
 * What happens if you ask for the mouse position 10 years in the past? Does it need
-to remember all the past?
+to remember all the past? Even those moments when the system was not even being
+examined (in between frames)?
 
 * Functions that do IO in Haskell have IO signatures. While `rotatingBall` has
 a pure meaning for all time (it does not depend on external input),
