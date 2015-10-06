@@ -48,6 +48,9 @@ pictures at different times.
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion.jpg" width="240" />
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion-anim.gif" width="240" />
+<br />
+<sup>Photographer Eadwear Muybridge's pictures of *The Horse in Motion*, from
+1878. Left, still images. Right, animation created from still images.</sup>
 </p>
 
 For instance, a ball moving around the screen could be produced by rendering
