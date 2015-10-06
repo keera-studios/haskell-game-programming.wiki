@@ -16,8 +16,8 @@ changing values, so that all get updated when any of them is.
 :star: **Fancy language for fancy people with glasses**
 
 > FRP aims at being **declarative** as opposed to being **operational**.  What
-> this means is that you focus on *how you define a value* for all time, as
-> opposed to deciding how you *update* it at any particular moment.  Meaning,
+> this means is that you focus on *how to define a value* for all time, as
+> opposed to deciding how to *update* it at any particular moment.  Meaning,
 > not action.
 
 There are two ideas captured in FRP:
