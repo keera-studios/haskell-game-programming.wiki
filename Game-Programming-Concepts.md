@@ -31,10 +31,11 @@ for every supporter and lover you will get two demanding teenagers with very low
 tolerance for failure who will rate your app -10 because it did not
 use their 3000 USD graphics card newest extension for particle effects.
 
-As you read the above, you will probably understand that game development is,
-in part, just art, that game success has a component of luck, and that the complexity
-of the problem, the expectations and the level of testing and robustness required
-are very high. And if this is your reaction, honestly, I don't blame you:
+As you read the above, you will probably understand that game development is
+partly an art, that game success has a strong component of luck, and that the
+complexity of the software, the expectations, and the required level of testing
+and robustness, are all very high. And if this is your reaction, honestly, I
+don't blame you:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/fuckthisshit.jpg">
