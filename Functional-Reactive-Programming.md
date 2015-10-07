@@ -13,6 +13,16 @@ any part of your program that represents a changing state.
 FRP is an abstraction to describe these changing values in terms of other
 changing values, so that all get updated when any of them is.
 
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/openofficecalc.png" width="240" />
+<br />
+<sup>FRP is
+an abstraction to define changing values in terms of other (changing) values.
+This way, whenever a value changes, any other value that depends on it is also
+updated.  This is similar to a spreadsheet, in which changes to one cell affect
+the values in other cells.</sup>
+</p>
+
 :star: **Fancy language for fancy people with glasses**
 
 > FRP aims at being **declarative** as opposed to being **operational**.  What
@@ -26,12 +36,14 @@ There are two ideas captured in FRP:
 
 # It's all about time
 
-FRP addresses the concerns above by introducing the idea of time. A value
-that changes over time is a value that depends on time. A value that depends
-on the past, depends on the other values (or itself) at previous times.
-We call these changing values Signals:
+FRP addresses the concerns above by introducing the time. A value that changes
+over time is a value that *depends* on time. A value that depends on the past
+depends on other values (or itself) at previous times.  We call these
+changing values **Signals**:
 
+```
 Signal a = Time -> a
+```
 
 That is the basis of FRP. All the ideas, problems, optimisations, quirks, and
 papers work on variations of that idea, on giving them precise meaning under
@@ -41,10 +53,10 @@ of working with those abtractions.
 :star: **Remember the time**
 
 > Remember, the keyword in Functional Reactive Programming is not *Reactive*,
-> it's *Time*. Reactivity is a nice side effect of the model (and it's also the
+> it's *Temporal*. Reactivity is a nice side effect of the model (and it's also the
 > intended usage), but the core idea is the introduction of time in the
-> equations. You can do IO-based reactive programming in Haskell without time.
-> Many "FRP" implementations are actually F;RP, or just RP.
+> equations. You can do IO-based reactive programming in Haskell without time;
+> in fact, many "FRP" implementations are actually F;RP, or just RP.
 >
 > FRP is a temporal abstraction.
 
@@ -56,6 +68,7 @@ To create an animation (as we do in games) we can just provide different
 pictures at different times.
 
 <p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion.jpg" width="240" />
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion.jpg" width="240" />
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/The_Horse_in_Motion-anim.gif" width="240" />
 <br />
@@ -69,12 +82,14 @@ For instance, a ball moving around the screen could be produced by rendering
 the still picture of a ball at a different position every time. The position
 **could** depend on the time:
 ``` haskell
-rotatingBall :: Signal Picture
+rotatingBall :: Time -> Picture
 rotatingBall time = translate stillBall (x,y)
  where x = centerX + rotationRadius * cos time
        y = centerY + rotationRadius * sin time
        -- Config settings
        rotationRadius = ... -- pixels
+       stillBall      = ... -- picture of a ball
+       translate      = ... -- picture function
 ```
 
 Sure, continuous time can only be approximated, and the machine will use
