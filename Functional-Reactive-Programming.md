@@ -376,7 +376,7 @@ as:
 ```haskell
 zoomAt :: (Double, Double) -> Double -> (Double, Double) -> (Double, Double)
 zoomAt (centerX, centerY) factor (x, y) =
-  (centerX + (x - centerX) * factor, centerY + (y - centery) * factor)
+  (centerX + (x - centerX) * factor, centerY + (y - centerY) * factor)
 ```
 
 And apply it to the previous animation seamlessly:
@@ -427,8 +427,12 @@ getWiimoteButtonB :: CWiidCWiid -> IO Bool
 getWiimoteButtonB  wiimote = ...
 ```
 
-And, as you can see, our animation slows down, as driven by
-the external global clock.
+And, as you can see, our animation slows down, as driven by the external global
+clock (in the video we used the mouse instead of a wiimote for visual feedback,
+but the idea is the same).
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/slowdown.gif" width="400" />
+</p>
 
 :star: Extending Yampa
 
