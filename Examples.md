@@ -2,7 +2,7 @@ You can put together a simple game in Haskell in just a few hours. This page con
 examples of Haskell games written using different techniques, from good-old imperative
 IO code to FRP.
 
-# Raindrops
+## Raindrops
 
 Raindrops is a game in which you need to collect things as they drop from the sky.
 
@@ -17,3 +17,17 @@ This game combines the following features:
 * Basic physics
 
 The code can be explored [here](../blob/master/examples/raindrops/).
+
+## Haskanoid
+
+This game combines the following features:
+* SDL 1.2 (graphics and audio)
+* Wiimote and kinect support
+* Functional Reactive Programming
+* Basic Physics
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/ivanperez-keera/haskanoid/master/screenshots/desktop.png">
+</p>
+
+The code can be explored [here](http://github.com/ivanperez-keera/haskanoid).
