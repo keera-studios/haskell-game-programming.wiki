@@ -50,7 +50,7 @@ papers work on variations of that idea, on giving them precise meaning under
 certain assumptions or in some environments, and on providing an efficient way
 of working with those abtractions.
 
-:star: **Remember the time**
+:clock10: **Remember the time**
 
 > Remember, the keyword in Functional Reactive Programming is not *Reactive*,
 > it's *Temporal*. Reactivity is a nice side effect of the model (and it's also the
