@@ -178,7 +178,7 @@ Now, the above approach is all good, but it leaves a few open questions
   consequences and possible issues? How are testability, equational reasoning and
   referential transparency affected?
 
-The first problem hits to **causality**, the second to **bounded memory** and the third
+The first problem hints towards **causality**, the second to **bounded memory** and the third
 one to **pure functions**.
 
 ## Signal functions
