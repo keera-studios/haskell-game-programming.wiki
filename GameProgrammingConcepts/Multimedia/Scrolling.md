@@ -113,11 +113,3 @@ adapt the input?
 that affect the physics?
 
 TO BE COMPLETED
-
-# 3D
-
-TO BE COMPLETED. Readers will mainly be refered to books and other material.
-
-# References
-
-1. Keera Hails http://github.com/keerastudios/keera-hails
