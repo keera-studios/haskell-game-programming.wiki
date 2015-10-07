@@ -142,7 +142,7 @@ ballAtMousePos time = translate stillBall (mousePosition time)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/ballfollowingmouse.gif" width="300" />
-<br />
+</p>
 
 Now we would have a ball that is always where the mouse is. We can even
 combine the two, and present a ball circling around the mouse:
@@ -159,7 +159,7 @@ ballAroundMousePos time = translate stillBall (x,y)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/ballaroundmouse.gif" width="300" />
-<br />
+</p>
 
 Now, the above approach is all good, but it leaves a few open questions
 (it's ok if you haven't thought about them, we forgive you):
@@ -232,7 +232,9 @@ addPair :: Num a => ((a, a), (a, a)) -> (a, a)
 addPair ((x1,y1), (x2, y2)) = (x1 + x2, y1 + y2)
 ```
 
+<p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/ballAroundMousePosFRP.png" />
+</p>
 
 The difference here is that `mousePos` is not present. The mouse position is
 given as a function input, so it is not necessarily IO. We could have called
@@ -360,7 +362,7 @@ Substitute `aroundPos` for `fallingBall` and you will see the following:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/fallingball.gif" width="300" />
-<br />
+</p>
 
 :star: No tool can do all
 
