@@ -92,6 +92,10 @@ rotatingBall time = translate stillBall (x,y)
        translate      = ... -- picture function
 ```
 
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/ballincircles.gif" width="224" />
+<br />
+
 Sure, continuous time can only be approximated, and the machine will use
 sampling, and time will (probably) have limited precision. What's interesting
 about this approach is that we could be *as precise as we want with time*, and
