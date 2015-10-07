@@ -50,9 +50,9 @@ papers work on variations of that idea, on giving them precise meaning under
 certain assumptions or in some environments, and on providing an efficient way
 of working with those abtractions.
 
-:star: **Remember the time**
+:clock10: **Remember the time**
 
-> Remember, the keyword in Functional Reactive Programming is not *Reactive*,
+> The keyword in Functional Reactive Programming is not *Reactive*,
 > it's *Temporal*. Reactivity is a nice side effect of the model (and it's also the
 > intended usage), but the core idea is the introduction of time in the
 > equations. You can do IO-based reactive programming in Haskell without time;
@@ -409,9 +409,9 @@ We can also very easily slow things down:
              -- Adjust time
              slow     <- getWiimoteButtonA wiimote
              verySlow <- getWiimoteButtonB wiimote
-             let dt' = ifM | verySlow  -> dt / 10
-                           | slow      -> dt / 2
-                           | otherwise -> dt
+             let dt' = if | verySlow  -> dt / 10
+                          | slow      -> dt / 2
+                          | otherwise -> dt
 
              return (Just (dt', pos)))
 
@@ -430,11 +430,10 @@ getWiimoteButtonB :: CWiidCWiid -> IO Bool
 getWiimoteButtonB  wiimote = ...
 ```
 
-As you can see in the animation, our simulation slows down as indicated by the
-external clock, affected by user input. Maybe the most important fact is that
-the number of frames per second of the simulation is the same: it is not slowed
-down. It is the actual simulation, how fast the values change, that is
-affected.
+As you can see in the animation, the simulation slows down as mandated by the
+clock, affected by user input. Maybe the most important fact is that **the
+number of frames per second of the execution is the same**: it is not slowed
+down. It's just that time progresses in smaller steps.
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/slowdown.gif" width="400" />
 <br />
