@@ -9,7 +9,7 @@ collect things as they drop from the sky. The more you collect, the faster they
 drop. The game has no final level. How far can you go?
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/raindrops-screenshot.png">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/raindrops-screenshot.png" width="400">
 </p>
 
 This game combines the following features:
