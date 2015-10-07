@@ -430,8 +430,11 @@ getWiimoteButtonB :: CWiidCWiid -> IO Bool
 getWiimoteButtonB  wiimote = ...
 ```
 
-As you can see in the animation, our simulation slows down as indicated by
-the external clock, affected by user input.
+As you can see in the animation, our simulation slows down as indicated by the
+external clock, affected by user input. Maybe the most important fact is that
+the number of frames per second of the simulation is the same: it is not slowed
+down. It is the actual simulation, how fast the values change, that is
+affected.
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/slowdown.gif" width="400" />
 <br />
