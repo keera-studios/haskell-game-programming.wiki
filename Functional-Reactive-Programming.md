@@ -352,14 +352,14 @@ fallingBall = proc (_) -> do
   returnA -< (512, yPos)
 ```
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/fallingball.gif" width="300" />
-<br />
-
 This falling ball now, as we can see, does not really depend on the nature
 of the input: the acceleration (9.8) is integrated, the velocity is integrated,
 and that is used as the `y` coordinate to represent a location on the screen.
-Substitute `aroundPos` for `fallingBall` and you will see the following.
+Substitute `aroundPos` for `fallingBall` and you will see the following:
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/fallingball.gif" width="300" />
+<br />
 
 :star: No tool can do all
 
