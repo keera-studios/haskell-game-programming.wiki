@@ -21,7 +21,7 @@ Cinema, as recorded and projected on your screen, also works this way.
 You can achieve a similar effect by rendering different images in succession.
 For instance, you can draw a flapping bird from a set of still images:
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/birdflapping.gif" width="240" />
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/birdflapping.gif" width="96" />
 <br />
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/flappingbirdspritesheet.png" />
 </p>
