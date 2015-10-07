@@ -52,7 +52,7 @@ of working with those abtractions.
 
 :clock10: **Remember the time**
 
-> Remember, the keyword in Functional Reactive Programming is not *Reactive*,
+> The keyword in Functional Reactive Programming is not *Reactive*,
 > it's *Temporal*. Reactivity is a nice side effect of the model (and it's also the
 > intended usage), but the core idea is the introduction of time in the
 > equations. You can do IO-based reactive programming in Haskell without time;
