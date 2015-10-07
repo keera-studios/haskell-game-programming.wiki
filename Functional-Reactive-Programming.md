@@ -139,7 +139,9 @@ ballAtMousePos time = translate stillBall (mousePosition time)
        rotationRadius = ... -- pixels
 ```
 
-PLACE FOR AN IMAGE
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/ballaroundmouse.gif" width="300" />
+<br />
 
 Now we would have a ball that is always where the mouse is. We can even
 combine the two, and present a ball circling around the mouse:
