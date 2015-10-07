@@ -430,11 +430,14 @@ getWiimoteButtonB :: CWiidCWiid -> IO Bool
 getWiimoteButtonB  wiimote = ...
 ```
 
-And, as you can see, our animation slows down, as driven by the external global
-clock (in the video we used the mouse instead of a wiimote for visual feedback,
-but the idea is the same).
+As you can see in the animation, our simulation slows down as indicated by
+the external clock, affected by user input.
 <p align="center">
 <img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/slowdown.gif" width="400" />
+<br />
+<sup>A pure Yampa program slows down as the user depresses the left mouse
+button (x2 slower) and the right mouse button (x10 slower). In this video, the
+mouse is used instead of a wiimote, for visual feedback.</sup>
 </p>
 
 :star: Extending Yampa
