@@ -339,13 +339,27 @@ integral :: SF Double Double
 integral = ...
 
 fallingBall :: SF a (Int, Int)
-fallingBall = constant 9.8 >>> integral >>> arr (\y -> (512, y))
+fallingBall = constant 9.8 >>> integral >>> integral >>> arr (\y -> (512, y))
 ```
 
+Or the equivalent formulation:
+
+```haskell
+fallingBall :: SF a (Int, Int)
+fallingBall = proc (_) -> do
+  yVel <- integral -< 9.8
+  yPos <- integral -< yVel
+  returnA -< (512, yPos)
+```
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/fallingball.gif" width="300" />
+<br />
+
 This falling ball now, as we can see, does not really depend on the nature
-of the input: the acceleration (9.8) is integrated, and that is used as
-the `y` coordinate to represent a location on the screen. Substitute
-`aroundPos` for `fallingBall` and you will see the following.
+of the input: the acceleration (9.8) is integrated, the velocity is integrated,
+and that is used as the `y` coordinate to represent a location on the screen.
+Substitute `aroundPos` for `fallingBall` and you will see the following.
 
 :star: No tool can do all
 
