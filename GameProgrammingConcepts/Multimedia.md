@@ -1,4 +1,9 @@
-# End points and IO
+This article deals with input and output systems, their connection to the main
+program and the game loop. In particular, we will explore:
+
+* Cameras and views
+* Scrolling
+* [[Animation]]
 
 ## Interactive cameras and views
 
@@ -230,15 +235,6 @@ TO BE COMPLETED. Readers will mainly be refered to books and other material.
 
 # Animations
 
-Animations can be extremely appealing for players. Animations can be achieved
-either continuous transformation, or, in the case of sprite-based graphics, by
-a mapping from continuous time to discrete time.
-
-## Sprite-based animations
-
-## Transitions
-
-### Handling input during transitions
 
 # References
 
