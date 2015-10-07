@@ -373,7 +373,7 @@ Basic animations can indeed be very easy to describe and manipulate now. For
 instance, we can describe a function that zooms into a point by a factor
 as:
 
-```haskell
+``` haskell
 zoomAt :: (Double, Double) -> Double -> (Double, Double) -> (Double, Double)
 zoomAt (centerX, centerY) factor (x, y) =
   (centerX + (x - centerX) * factor, centerY + (y - centerY) * factor)
