@@ -15,3 +15,5 @@ This game combines the following features:
 * Wiimote support
 * Imperative programming
 * Basic physics
+
+The code can be explored [here](../blob/master/examples/raindrops/).
