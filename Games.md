@@ -2,7 +2,7 @@
 
 ## Magic Cookies!
 
-This game was realeased by Keera Studios in 2014, on [Google Play for
+This game was realeased by Keera Studios in 2015, on [Google Play for
 Android](https://play.google.com/store/apps/details?id=uk.co.keera.games.magiccookies&hl=en).
 
 It is an implementation of Lights off in Haskell, using Yampa (FRP) and SDL2.
