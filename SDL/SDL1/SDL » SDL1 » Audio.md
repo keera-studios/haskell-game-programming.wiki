@@ -42,7 +42,7 @@ import qualified Graphics.UI.SDL.Mixer.Channels as SDL.Mixer.Channels
 import qualified Graphics.UI.SDL.Mixer.Types    as SDL.Mixer.Types
 import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
-main : IO ()
+main :: IO ()
 main = do
   SDL.Init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
@@ -65,7 +65,7 @@ import qualified Graphics.UI.SDL.Mixer.Channels as SDL.Mixer.Channels
 import qualified Graphics.UI.SDL.Mixer.Types    as SDL.Mixer.Types
 import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
-main : IO ()
+main :: IO ()
 main = do
   SDL.init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
@@ -86,14 +86,14 @@ import qualified Graphics.UI.SDL.Mixer.Channels as SDL.Mixer.Channels
 import qualified Graphics.UI.SDL.Mixer.Types    as SDL.Mixer.Types
 import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
-main : IO ()
+main :: IO ()
 main = do
   SDL.init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
   SDL.Mixer.Channels.allocateChannels 16
   wave <- SDL.Mixer.Samples.loadWAV "file.wav"
   SDL.Mixer.Channels.playChannel (-1) wave 0
-  
+
   -- Wait for a while (cpu-consuming loop)
   mapM_ (\_ -> return ()) [1..10000000]
 
@@ -146,7 +146,7 @@ import qualified Graphics.UI.SDL.Mixer.Channels as SDL.Mixer.Channels
 import qualified Graphics.UI.SDL.Mixer.Types    as SDL.Mixer.Types
 import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
-main : IO ()
+main :: IO ()
 main = do
   SDL.init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
@@ -176,14 +176,14 @@ import qualified Graphics.UI.SDL.Mixer.Channels as SDL.Mixer.Channels
 import qualified Graphics.UI.SDL.Mixer.Types    as SDL.Mixer.Types
 import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
-main : IO ()
+main :: IO ()
 main = do
   SDL.init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
   SDL.Mixer.Channels.allocateChannels 16
 
   playFor "file.wav" 1000
-  
+
   return ()
 
 playFor :: FilePath -> Int -> IO ()
@@ -258,7 +258,7 @@ Haskell's memory manager "think" that the values may still be used.
   and use that function to keep the running thread after calling `forkOS`
   running until the sound has finished playing (*note, however, that
   the implementation may not know whether a different sound has started
-  playing on the same channel*). 
+  playing on the same channel*).
 
 * The SDL audio implementation includes functions to perform basic audio
   transformations and manipulations over channels. In particular, you can:
@@ -278,7 +278,7 @@ Haskell's memory manager "think" that the values may still be used.
     the channel number.
 
   * Create a controller with the following actions: play/pause, fade in, fade
-    out, volume up, volume down. 
+    out, volume up, volume down.
 
   * Map 5 key-down events of your choice to these five controller actions.
     At every input event detection loop, start with a controller with
@@ -331,7 +331,7 @@ import qualified Graphics.UI.SDL.Mixer.Music    as SDL.Mixer.Music
 import qualified Graphics.UI.SDL.Mixer.Types    as SDL.Mixer.Types
 import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
-main : IO ()
+main :: IO ()
 main = do
   SDL.init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
