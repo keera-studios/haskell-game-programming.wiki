@@ -44,7 +44,7 @@ import qualified Graphics.UI.SDL.Mixer.Samples  as SDL.Mixer.Samples
 
 main :: IO ()
 main = do
-  SDL.Init [InitAudio]
+  SDL.init [InitAudio]
   SDL.Mixer.openAudio 44100 SDL.Mixer.AudioS16LSB 2 4096
   SDL.Mixer.Channels.allocateChannels 16
   wave <- SDL.Mixer.Samples.loadWAV "file.wav"
