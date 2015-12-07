@@ -206,7 +206,7 @@ function that we can always invoke: `time`.
 ### Basic types and combinators
 
 It's easier to think of signal functions as digital signal processing
-components, that take an input signal and produce an output signal. Some of the
+components that take an input signal and produce an output signal. Some of the
 types and combinators available are:
 
 * `SF a b` is the type of functions that take an input signal carrying values
