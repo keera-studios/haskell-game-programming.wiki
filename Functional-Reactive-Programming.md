@@ -137,7 +137,7 @@ thus focus on their true meaning.
 ballAtMousePos :: Signal Picture
 ballAtMousePos time = translate stillBall (mousePosition time)
  where -- Config settings
-       rotationRadius = ... -- pixels
+       stillBall = ... -- picture
 ```
 
 <p align="center">
@@ -154,7 +154,7 @@ ballAroundMousePos time = translate stillBall (x,y)
        x        = mX + rotationRadius * cos time
        y        = mY + rotationRadius * sin time
        -- Config settings
-       rotationRadius = ... -- pixels
+       stillBall = ... -- picture
 ```
 
 <p align="center">
