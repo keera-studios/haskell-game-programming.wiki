@@ -213,7 +213,7 @@ types and combinators available are:
 of type `a` and return an output signal carrying values of type `b`.
 
 * `arr` applies a pure Haskell function point-wise, or time-wise, just at every
-point in time, forgetting about history.
+point in time, ignoring all history.
 
 * `(>>>)` pipes signal functions.
 
