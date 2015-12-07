@@ -101,9 +101,9 @@ Sure, continuous time can only be approximated, and the machine will use
 sampling, and time will (probably) have limited precision. What's interesting
 about this approach is that we could be *as precise as we want with time*, and
 the rotating ball would always have a precise meaning and a smooth animation
-(as smooth as the machine can provide). If we move from a machine that is twice
-as fast, the animation keeps working perfectly fine because the actual time is
-used in the equations, and simply renders more precisely.
+(as smooth as the machine can provide). If we run it on a machine that is twice
+as fast, the animation still "work" perfectly fine because the
+actual time was used in the equations; it will simply render more precisely.
 
 We can also apply time transformations to signals, for instance, we could delay
 the animation by just doing:
