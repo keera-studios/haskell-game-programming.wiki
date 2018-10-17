@@ -2,6 +2,22 @@ You can put together a simple game in Haskell in just a few hours. This page con
 examples of Haskell games written using different techniques, from good-old imperative
 IO code to FRP.
 
+## Board Game Scaffold
+
+The [board game scaffold](../blob/master/examples/board-game-scaffold) is a good starting point for diving into game programming. It contains
+ * a [game structure description](../blob/master/examples/board-game-scaffold/docs/game-structure.md) that shows how all our games are structured. Why you should read it? The document will tell you.
+ * [tasks](../blob/master/examples/board-game-scaffold/docs/tasks.md) that can be used as starting points including theory and practice for building your own game.
+ * [source code](../blob/master/examples/board-game-scaffold/src) and a [README](../blob/master/examples/board-game-scaffold/README.md) to run the board game scaffold.
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/wiki/keera-studios/haskell-game-programming/images/board-game-scaffold-screenshot.png" width="400">
+</p>
+
+This game combines the following features:
+* SDL 2
+* Input/Output (Mouse events)
+* Functional Programming
+
 ## Raindrops
 
 [Raindrops](../blob/master/examples/raindrops/) is a game in which you need to
